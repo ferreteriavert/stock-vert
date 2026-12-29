@@ -25,7 +25,7 @@
 </div></header>
 <main>
 <style>.visor{position:relative;background:#120d0d;color:#fff;border-radius:10px;overflow:hidden;height:min(46vh,420px);min-height:260px;display:grid;place-items:center}.visor video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.marco{position:absolute;left:8%;right:8%;top:28%;bottom:28%;border:3px solid #fff;border-radius:10px;box-shadow:0 0 0 999px #0007}.marco::after{content:"";position:absolute;left:4%;right:4%;top:50%;height:2px;background:#ff2b34}.visor .ini{position:relative;text-align:center;padding:20px;display:grid;gap:14px;justify-items:center}.ini svg{width:150px;height:70px}.ini .btn{font-size:21px;min-height:60px;padding:10px 30px}.ini p{margin:0;max-width:34ch;color:#e9dedd}.cam{position:absolute;right:10px;bottom:10px;display:flex;gap:8px}.cam button{min-height:44px;padding:0 14px;border:0;border-radius:6px;background:#000b;color:#fff;font-weight:600;cursor:pointer}.man{display:flex;gap:8px;margin:12px 0 0}.man input{flex:1}#aviso{margin:10px 0 0}#aviso.mal{color:var(--redt);font-weight:600}.fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 0;min-height:60px;cursor:pointer}.fila .n{font-weight:600;overflow-wrap:anywhere}.fila .s{grid-column:1;font-size:14px;color:var(--mute);overflow-wrap:anywhere}.fila .q{grid-column:2;grid-row:1/3;font-size:27px}.sin{color:var(--redt)}.tit{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}.tit h2{font-size:21px}.foto{position:absolute;width:1px;height:1px;opacity:0;min-height:0;padding:0;border:0}label.btn{display:inline-flex;align-items:center;justify-content:center}.foto:focus-visible+label{outline:3px solid var(--redt);outline-offset:2px}</style>
-<style>.busca{display:flex;gap:8px}.busca input{flex:1}.fila .q{text-align:right}.fila .q small{display:block;font:500 13px Barlow,sans-serif;color:var(--mute)}.fila .q.no{color:var(--redt);font-size:21px}.vacio{padding:26px 0;color:var(--mute)}#conecta{max-width:520px}#conecta h2{font-size:28px;margin:10px 0}#conecta .btn{margin-top:10px}.panel{background:var(--soft);border-radius:10px;padding:18px;margin-top:20px}.panel h2{font-size:21px;margin-bottom:6px}.qr{background:#fff;border-radius:8px;width:216px;padding:8px;margin:12px 0}.qr svg{display:block;width:200px;height:200px}.acc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}a.btn{text-decoration:none;display:inline-flex;align-items:center}#cuantos{margin:12px 0 0}</style>
+<style>.busca{display:flex;gap:8px}.busca input{flex:1}.fw{display:flex;align-items:center;border-bottom:1px solid var(--line)}.fw .fila{border:0;flex:1}.cp{flex:none;width:46px;height:48px;margin-left:6px;border:0;border-radius:6px;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center}.cp:active{background:var(--soft)}.cp svg{width:21px;height:21px}.fila .q{text-align:right}.fila .q small{display:block;font:500 13px Barlow,sans-serif;color:var(--mute)}.fila .q.no{color:var(--redt);font-size:21px}.vacio{padding:26px 0;color:var(--mute)}#conecta{max-width:520px}#conecta h2{font-size:28px;margin:10px 0}#conecta .btn{margin-top:10px}.panel{background:var(--soft);border-radius:10px;padding:18px;margin-top:20px}.panel h2{font-size:21px;margin-bottom:6px}.qr{background:#fff;border-radius:8px;width:216px;padding:8px;margin:12px 0}.qr svg{display:block;width:200px;height:200px}.acc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}a.btn{text-decoration:none;display:inline-flex;align-items:center}#cuantos{margin:12px 0 0}.enl{display:flex;flex-wrap:wrap;gap:0 18px}.otros{display:grid;gap:8px;margin-top:6px}.otros>div{display:flex;gap:8px;flex-wrap:wrap}.otros input{flex:1 1 150px;color:#fff;background:#2b2221;border-color:#6a5553}.chip{background:#3a2e2d;color:#fff;border:0;border-radius:6px;min-height:44px;padding:0 12px;cursor:pointer}.res{color:#fff;text-align:left;background:#2b2221;border:0;border-radius:6px;padding:11px 12px;min-height:46px;cursor:pointer;width:100%}.cod>div{display:block!important}.cod .enl{gap:0 16px}.cod .enl button,.cod .enl a{background:none;border:0;padding:8px 0;color:var(--redt);font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#asocia{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--red);color:#fff;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-weight:600}#asocia button{background:#0004;color:#fff;border:0;border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}</style>
 <section id="conecta" hidden>
 <h2>Conectar con la hoja de Google</h2>
 <p>Pega aquí la dirección que te ha dado Google al implementar el script (acaba en <b>/exec</b>). Solo hace falta una vez: a los demás móviles les pasas el enlace.</p>
@@ -33,6 +33,7 @@
 <p id="conMsg" class="sin" role="status"></p>
 </section>
 <div id="visorBox" hidden>
+<div id="asocia" hidden><span id="asTxt"></span><button id="asNo">Cancelar</button></div>
 <div class="visor">
 <video id="video" playsinline muted hidden></video>
 <div class="marco" id="marco" hidden></div>
@@ -85,7 +86,8 @@
 <div id="hoja" role="dialog" aria-modal="true" aria-labelledby="pTit" hidden>
 <div class="prod">
 <div class="big" id="pTit"></div><p id="pSub"></p><p class="ya" id="pYa" hidden></p>
-<button class="link" id="ponBtn">Ponerle código ahora</button>
+<div class="enl"><button class="link" id="pCopiar">Copiar EAN</button><button class="link" id="ponBtn">Ponerle código ahora</button><button class="link" id="masBtn">Más códigos</button></div>
+<div class="otros" id="otros" hidden><div><input id="oIn" autocomplete="off" autocapitalize="characters"><button class="btn" id="oAdd">Añadir</button><button class="chip" id="oCam">Escanearlo</button></div><div id="oLis"></div></div>
 <div class="poner" id="poner" hidden><input id="pCod" aria-label="Tu código" placeholder="Tu código" autocomplete="off" autocapitalize="characters"><input id="pNom" aria-label="Nombre" placeholder="Nombre (opcional)" autocomplete="off"></div>
 </div>
 <div class="tec">
@@ -99,60 +101,267 @@
 <div id="toast" role="status" hidden></div>
 <dialog id="dlg"><p id="dTxt" style="margin:0 0 16px"></p><div class="fin"><button class="btn alt" id="dNo">Cancelar</button><button class="btn" id="dSi">Sí</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
-<script>{const e=e=>document.getElementById(e),t=e=>String(e??"").replace(/[&<>"']/g,e=>"&#"+e.charCodeAt(0)+";"),n=e=>Number(e).toLocaleString("es-ES",{maximumFractionDigits:3}),a=e=>Math.round(1e3*e)/1e3,o=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);function hace(e){if(!e)return"";const t=new Date(e),n=new Date;n.setHours(0,0,0,0)
-;const a=Math.round((n-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);return a<=0?"hoy":1===a?"ayer":a<31?`hace ${a} días`:t.toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"})}const i="stock-vert";let r={id:"",yo:"",pend:[],filas:[],hoja:""};try{r={...r,...JSON.parse(localStorage.getItem(i)||"{}")}}catch(Y){}const c=()=>{try{
-localStorage.setItem(i,JSON.stringify(r))}catch(e){}},s=e=>{const t=/(?:\/s\/|^#?s-)([\w-]{30,})/.exec(String(e).trim());return t?t[1]:""};s(location.hash)&&s(location.hash)!==r.id&&(r={...r,id:s(location.hash),pend:[],filas:[],hoja:""},c());const l=()=>location.href.split("#")[0]+"#s-"+r.id,d=()=>{r.id&&history.replaceState(null,"","#s-"+r.id)}
-;let u=new Map,p=new Map,m="mirar",h="sin",g=100,f=null,v=!1;function limpiar(e){let t=String(e??"").trim().replace(/\s+/g,"");return/^\d{12}$/.test(t)&&(t="0"+t),/^0\d{13}$/.test(t)&&(t=t.slice(1)),t.slice(0,80)}const y=e=>String(e).trim().toUpperCase(),b=e=>{u=new Map(e.map(e=>[y(e[0]),{e:e[0],c:e[1],n:e[2],q:e[3],t:e[4],p:e[5]}]))};function aplicar(e,t){const n=y(t.e)
-;if(t.x)return void e.delete(n);const o={...e.get(n)||{e:t.e,c:"",n:"",q:0,t:0,p:""}};void 0!==t.c&&(o.c=t.c),void 0!==t.n&&(o.n=t.n),void 0!==t.q&&(t.s?o.q=Math.max(0,a(o.q+t.s*t.q)):t.t>=o.t&&(o.q=t.q),t.t>=o.t&&(o.t=t.t,o.p=t.p)),e.set(n,o)}function calcular(){p=new Map(u);for(const e of r.pend)aplicar(p,e)}function mover(e){r.pend.push({...e,id:o(),t:Date.now(),p:r.yo}),c(),pintar(),enviar()}
-function porCodigo(e){e=y(e);for(const t of p.values())if(t.c&&y(t.c)===e)return t;return null}let w=Promise.resolve(),C="",x=!1,S=0,q=0,k=!1;async function pedir(e,t){const n=new AbortController,a=setTimeout(()=>n.abort(),4e4);try{const a=await fetch(`https://script.google.com/macros/s/${t||r.id}/exec`,{method:"POST",body:JSON.stringify(e),signal:n.signal}),o=await a.json()
-;if(!o.ok)throw new Error(o.error||"Error");return o}finally{clearTimeout(a)}}const j=e=>{const t=w.then(e);return w=t.catch(()=>{}),t};function recibir(e){r.filas=e.filas,r.hoja=/^https:\/\/docs\.google\.com\//.test(e.hoja)?e.hoja:"",b(e.filas),x=!0,C="",S=0,c(),pintar(),A&&pintaHoja()}const E=e=>new Promise(t=>setTimeout(t,e));function enviar(){estado(),!k&&r.id&&(k=!0,clearTimeout(q),
-j(async()=>{await E(r.pend.length?700:0),k=!1;const e=r.pend.slice(0,200),t=await pedir(e.length?{a:"mov",movs:e}:{a:"todo"}),n=new Set(e.map(e=>e.id));r.pend=r.pend.filter(e=>!n.has(e.id)),recibir(t),r.pend.length&&enviar()}).catch(()=>{k=!1,C="x",q=setTimeout(enviar,Math.min(6e4,4e3*2**S++)),estado()}))}const $=()=>{r.id&&!document.hidden&&enviar()};function estado(){const t=r.pend.length
-;e("sync").textContent=r.id?t?C?`Sin conexión · ${t} por enviar`:"Guardando…":C?"Sin conexión":x?"Al día":"Cargando…":""}function fila(e){
-return`<button class="fila" data-e="${t(e.e)}"><span class="n${e.n||e.c?"":" sin"}">${t(e.n||e.c||"Sin nombre")}</span><span class="s ean">${t([e.n?e.c:"",e.e].filter(Boolean).join(" · "))}</span><span class="q big${e.q>0?"":" no"}">${e.q>0?n(e.q):"No hay"}<small>${t(hace(e.t))}</small></span></button>`}setInterval($,45e3),addEventListener("online",()=>{S=0,$()})
-;const M=e=>String(e).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");function filtra(e,t){const n=M(t).split(/\s+/).filter(Boolean);return n.length?e.filter(e=>{const t=M(e.n+" "+e.c+" "+e.e);return n.every(e=>t.includes(e))}):e}function pintar(){calcular(),estado();const t=[...p.values()],a=t.filter(e=>!e.c).length;if(e("nSin").hidden=!a,e("nSin").textContent=a,r.id){
-if("mirar"===m){const a=e("q").value.trim(),o=filtra(t,a).sort((e,t)=>(e.n||e.c?0:1)-(t.n||t.c?0:1)||(e.n||e.c||e.e).localeCompare(t.n||t.c||t.e,"es",{numeric:!0}));e("cuantos").textContent=a?`${n(o.length)} de ${n(t.length)} productos`:t.length?`${n(t.length)} productos en el almacén`:"",
-e("filas").innerHTML=o.length?o.slice(0,g).map(fila).join(""):`<p class="vacio">${a?"No está apuntado en el almacén.":x?"Todavía no hay nada. Ve a «Escanear» y empieza por el primer producto.":"Cargando el almacén…"}</p>`,e("mas").hidden=o.length<=g}if("contar"===m){const n=t.filter(e=>e.t).sort((e,t)=>t.t-e.t).slice(0,5)
-;e("ult").innerHTML=n.length?n.map(fila).join(""):'<p class="vacio">Aquí irá saliendo lo que escanees.</p>',e("deshacer").hidden=!f}"codigos"===m&&(pintaCods(),e("aHoja").hidden=!r.hoja,r.hoja&&(e("aHoja").href=r.hoja))}}function filaCod(e){const n=/^\d{8,14}$/.test(e.e),a=document.createElement("div");return a.className="cod",a.dataset.k=y(e.e),a.dataset.e=e.e,
-a.innerHTML=`<div><span class="ean">${t(e.e)}</span>${n?` <a href="https://www.google.com/search?q=${encodeURIComponent(e.e)}" target="_blank" rel="noopener">Buscar qué es</a>`:""}</div><input class="ic" value="${t(e.c)}" placeholder="Tu código" aria-label="Tu código para ${t(e.e)}" autocomplete="off" autocapitalize="characters" enterkeyhint="next"><input class="in" value="${t(e.n)}" placeholder="Nombre" aria-label="Nombre para ${t(e.e)}" autocomplete="off">`,
-a}function pintaCods(t){const n=e("cods");(t||n.querySelector(".vacio"))&&(n.textContent="");const a=new Set([...n.children].map(e=>e.dataset.k)),o=[...p.values()].sort((e,t)=>t.t-e.t),i="sin"===h?o.filter(e=>!e.c):filtra(o,e("qc").value);for(const e of i.slice(0,200))a.has(y(e.e))||n.append(filaCod(e))
-;n.children.length||(n.innerHTML=`<p class="vacio">${"sin"===h?p.size?"Todos los productos tienen código.":"Cuando escanees productos nuevos, aparecerán aquí.":"Nada que mostrar."}</p>`)}function filtrar(t){h=t,e("fSin").setAttribute("aria-pressed","sin"===t),e("fTodos").setAttribute("aria-pressed","sin"!==t),e("qc").hidden="sin"===t,pintaCods(!0)}function ir(t){m=t,v=!1,pararCam(),scrollTo(0,0)
-;for(const e of document.querySelectorAll("nav button"))e.setAttribute("aria-selected",e.dataset.v===t);e("conecta").hidden=!!r.id,document.querySelector("nav").hidden=!r.id;for(const n of["mirar","contar","codigos"])e("v-"+n).hidden=!r.id||n!==t;e("visorBox").hidden=!r.id||"contar"!==t,"codigos"===t&&(e("cods").textContent="",r.id&&pintaQR()),pintar()}e("cods").addEventListener("change",e=>{
-const t=e.target.closest(".cod");if(!t)return;const n=t.querySelector(".ic").value.trim(),a=t.querySelector(".in").value.trim(),o=p.get(t.dataset.k);o&&o.c===n&&o.n===a||(mover({e:t.dataset.e,c:n,n:a}),t.classList.add("ok"))}),e("cods").addEventListener("keydown",t=>{if("Enter"!==t.key)return;t.preventDefault()
-;const n=[...e("cods").querySelectorAll("."+t.target.className)],a=n[n.indexOf(t.target)+1];a?a.focus():t.target.blur()}),e("fSin").onclick=()=>filtrar("sin"),e("fTodos").onclick=()=>filtrar("todos"),e("qc").oninput=()=>pintaCods(!0),document.querySelector("nav").onclick=e=>{const t=e.target.closest("button");t&&(ir(t.dataset.v),"contar"===t.dataset.v&&N&&abrirCam())};let T,N=!1;function leido(t){
-if("mirar"===m){const n=p.get(y(t));e("q").value=t,v=!1,pararCam(),e("visorBox").hidden=!0,g=100,pintar(),n||toast("No está apuntado en el almacén")}else abrir(t)}function toast(t){e("toast").textContent=t,e("toast").hidden=!1,clearTimeout(T),T=setTimeout(()=>e("toast").hidden=!0,2600)}function preguntar(t,n){return new Promise(a=>{e("dTxt").textContent=t,e("dSi").textContent=n;const o=e("dlg")
-;let i=!1;e("dSi").onclick=()=>{i=!0,o.close()},e("dNo").onclick=()=>o.close(),o.onclose=()=>a(i),o.showModal()})}function aviso(t,n){e("aviso").textContent=t,e("aviso").className=n?"mal":"mute"}e("qCam").onclick=()=>{v=!B,e("visorBox").hidden=!v,v?(e("q").value="",abrirCam()):pararCam()};let A=null;function abrir(t){let n=limpiar(t)
-;if(n.length<2)return void aviso("Ese código es demasiado corto.",!0);if(p.has(y(n)))n=p.get(y(n)).e;else{const e=porCodigo(n);e&&(n=e.e)}const a=A={e:n,txt:"",m:0,sug:null};e("hoja").hidden=!1,e("hoja").scrollTop=0,e("poner").hidden=!0,document.activeElement&&document.activeElement.blur(),pintaHoja(),p.has(y(n))||!1===navigator.onLine||pedir({a:"busca",e:n}).then(e=>{A===a&&e.r&&(a.sug=e.r,
-pintaHoja())}).catch(()=>{})}e("pad").innerHTML=["1","2","3","4","5","6","7","8","9",",","0","⌫"].map(e=>`<button data-n="${e}"${"⌫"===e?' aria-label="Borrar cifra"':""}>${e}</button>`).join("");const L=()=>/\d/.test(A.txt)?a(parseFloat(A.txt.replace(",","."))):null;function pintaHoja(){const t=p.get(y(A.e)),o=t||{c:"",n:"",...A.sug||{}},i=L();e("pTit").textContent=o.n||o.c||"Producto nuevo",
-e("pSub").textContent=[o.n?o.c:"",A.e].filter(Boolean).join(" · "),e("pYa").hidden=!t,t&&(e("pYa").textContent=`Ahora hay ${n(t.q)}${t.t?" · apuntado "+hace(t.t):""}${t.p?" · "+t.p:""}`),e("ponBtn").textContent=o.c||o.n?"Cambiar código o nombre":"Ponerle código o nombre",e("ponBtn").hidden=!e("poner").hidden,e("modo").hidden=!t
-;for(const t of e("modo").children)t.setAttribute("aria-pressed",+t.dataset.m===A.m);e("canLbl").textContent=A.m?null==i?A.m>0?"¿Cuántos añades?":"¿Cuántos sacas?":`Quedarán ${n(Math.max(0,a(t.q+A.m*i)))}`:"Cantidad que hay",e("num").textContent=A.txt,e("sig").textContent="contar"===m?"Siguiente":"Guardar",e("sig").disabled=null==i&&e("poner").hidden,e("quitar").hidden=!t||"contar"===m}
-function tecla(e){A&&("⌫"===e?A.txt=A.txt.slice(0,-1):","===e?A.txt.includes(",")||(A.txt=(A.txt||"0")+","):A.txt.replace(",","").length<6&&(A.txt=("0"===A.txt?"":A.txt)+e),pintaHoja())}function cerrarHoja(){A=null,e("hoja").hidden=!0,O=Date.now(),pintar()}function siguiente(){if(!A||e("sig").disabled)return;const t=L(),a=p.get(y(A.e)),o={e:A.e};null!=t&&(o.q=t,A.m&&a&&(o.s=A.m)),
-e("poner").hidden?!a&&A.sug&&(o.c=A.sug.c,o.n=A.sug.n):(o.c=e("pCod").value.trim(),o.n=e("pNom").value.trim()),null!=t||a||(o.q=0),f={e:A.e,l:a},mover(o);const i=p.get(y(A.e));cerrarHoja(),toast(`${i.n||i.c||i.e}: ${n(i.q)}`)}e("modo").onclick=e=>{const t=e.target.closest("button");t&&(A.m=+t.dataset.m,pintaHoja())},e("pad").onclick=e=>{const t=e.target.closest("button");t&&tecla(t.dataset.n)},
-e("ponBtn").onclick=()=>{const t=p.get(y(A.e))||A.sug||{c:"",n:""};e("pCod").value=t.c,e("pNom").value=t.n,e("poner").hidden=!1,pintaHoja(),e("pCod").focus()},e("sig").onclick=siguiente,e("cancel").onclick=cerrarHoja,e("deshacer").onclick=()=>{if(!f)return;const{e:e,l:t}=f;f=null,mover(t?{e:e,q:t.q,c:t.c,n:t.n}:{e:e,x:1}),toast("Deshecho")},e("quitar").onclick=async()=>{const e=A
-;await preguntar("¿Quitar este producto de la lista? Si solo se ha acabado, mejor pon 0.","Quitar")&&(f=null,mover({e:e.e,x:1}),cerrarHoja())},addEventListener("keydown",t=>{A&&!e("dlg").open&&("Escape"!==t.key?t.target.closest("input")?"Enter"===t.key&&(t.preventDefault(),
-t.target.blur()):/^\d$/.test(t.key)?tecla(t.key):","===t.key||"."===t.key?tecla(","):"Backspace"===t.key?tecla("⌫"):"Enter"===t.key&&(t.preventDefault(),siguiente()):cerrarHoja())}),document.querySelector("main").addEventListener("click",e=>{const t=e.target.closest(".fila");t&&abrir(t.dataset.e)}),e("fMan").onsubmit=t=>{t.preventDefault();const n=e("manual").value;e("manual").value="",
-n.trim()&&abrir(n)},e("q").oninput=()=>{g=100,pintar()},e("mas").onclick=()=>{g+=200,pintar()};let D=null,H=null,B=null,z="",R=0,X="",O=0,_=0,I=null;const P=document.createElement("canvas"),F=P.getContext("2d",{willReadFrequently:!0});function preparar(){if(D||"undefined"==typeof ZXing)return;const e=ZXing.BarcodeFormat,t=new Map
-;t.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[e.EAN_13,e.EAN_8,e.UPC_A,e.CODE_128]),t.set(ZXing.DecodeHintType.TRY_HARDER,!0),D=new ZXing.MultiFormatReader,D.setHints(t)}function leer(e,t,n,a,o,i,r){if(preparar(),!D)return null;const c=Math.min(1,r/Math.max(a,o)),s=Math.round(a*c),l=Math.round(o*c);P.width=i?l:s,P.height=i?s:l,F.setTransform(1,0,0,1,0,0),i&&(F.translate(l,0),F.rotate(Math.PI/2)),
-F.drawImage(e,t,n,a,o,0,0,s,l);const d=P.width,u=P.height,p=F.getImageData(0,0,d,u).data,m=new Uint8ClampedArray(d*u);for(let e=0,t=0;e<m.length;e++,t+=4)m[e]=306*p[t]+601*p[t+1]+117*p[t+2]>>10;try{return D.decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.RGBLuminanceSource(m,d,u)))).getText()}catch(e){return null}}function pitido(){try{
-const e=I.createOscillator(),t=I.createGain();e.frequency.value=1250,t.gain.value=.12,e.connect(t).connect(I.destination),e.start(),e.stop(I.currentTime+.09)}catch(e){}try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}async function mirar(){if(!B)return;const t=e("video");if(!A&&t.videoWidth&&!e("dlg").open){let e=null;const n=t.videoWidth,a=t.videoHeight;_++
-;const o=t.getBoundingClientRect(),i=Math.max(o.width/n,o.height/a)||1,r=Math.min(n,o.width/i),c=Math.min(a,o.height/i);if(H)try{const o=(await H.detect(t)).find(e=>{const t=e.boundingBox;return Math.abs(t.x+t.width/2-n/2)<.45*r&&Math.abs(t.y+t.height/2-a/2)<.3*c});e=o?o.rawValue:null}catch(e){H=null}else if(_%3)e=leer(t,(n-.9*r)/2,(a-.44*c)/2,.9*r,.44*c,!1,_%3==1?1e3:1500);else{
-const o=.9*Math.min(r,c);e=leer(t,(n-.5*o)/2,(a-o)/2,.5*o,o,!0,1e3)}if(e&&B&&!A){e=limpiar(e);const t=Date.now();e===X&&t-O<1200?O=t:e===z&&t-R<1500?(X=e,z="",O=t,pitido(),leido(e)):(z=e,R=t)}}B&&setTimeout(mirar,A?250:60)}async function abrirCam(){try{I=I||new(window.AudioContext||window.webkitAudioContext),I.resume()}catch(e){}e("abrirCam").disabled=!0,aviso("Abriendo la cámara…");try{
-if(!navigator.mediaDevices)throw{name:"NotAllowedError"};const t=await navigator.mediaDevices.getUserMedia({audio:!1,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}}}),n=e("video"),a=t.getVideoTracks()[0];B=t,n.srcObject=t,n.hidden=!1,e("marco").hidden=e("camCtl").hidden=!1,e("ini").hidden=!0,e("sinCam").hidden=!0,await n.play(),
-aviso("Pon el código dentro del marco, a un palmo de distancia.");try{const t=a.getCapabilities?a.getCapabilities():{};t.zoom&&t.zoom.max>=1.8&&await a.applyConstraints({advanced:[{zoom:Math.max(t.zoom.min||1,1.8)}]}),e("luz").hidden=!t.torch}catch(e){}a.onended=()=>pararCam(),mirar()}catch(t){pararCam(),e("sinCam").hidden=!1,
-aviso(t&&"NotFoundError"===t.name?"Este aparato no tiene cámara. Escribe el EAN o usa un lector conectado.":"No se ha podido abrir la cámara. Permite la cámara y vuelve a intentarlo.",!0)}e("abrirCam").disabled=!1}function pararCam(){if(B){for(const e of B.getTracks())e.stop();aviso("")}B=null,e("video").srcObject=null,e("video").hidden=e("marco").hidden=e("camCtl").hidden=!0,e("ini").hidden=!1,
-e("abrirCam").textContent="Abrir cámara"}"BarcodeDetector"in window&&BarcodeDetector.getSupportedFormats().then(e=>{const t=["ean_13","ean_8","upc_a","code_128"].filter(t=>e.includes(t));t.includes("ean_13")&&(H=new BarcodeDetector({formats:t}))}).catch(()=>{}),e("abrirCam").onclick=abrirCam,e("parar").onclick=pararCam;let Z=!1;e("luz").onclick=async()=>{try{Z=!Z,
-await B.getVideoTracks()[0].applyConstraints({advanced:[{torch:Z}]})}catch(t){e("luz").hidden=!0}},document.addEventListener("visibilitychange",()=>{document.hidden?pararCam():$()}),e("foto").onchange=async e=>{const t=e.target.files[0];if(e.target.value="",!t)return;aviso("Leyendo el código…");const n=URL.createObjectURL(t);try{const e=new Image;e.src=n,await e.decode()
-;const t=e.naturalWidth,a=e.naturalHeight;let o=null;for(const n of[1400,900,2200])for(const i of[!1,!0])o=o||leer(e,0,0,t,a,i,n);o?leido(o):aviso("No he podido leer el código. Hazla más de cerca y con luz, o escríbelo.",!0)}catch(e){aviso("No se ha podido abrir la foto.",!0)}finally{URL.revokeObjectURL(n)}};const U={},Q=e=>U[e]||(U[e]=new Promise((t,n)=>{const a=document.createElement("script")
-;a.src=e,a.onload=t,a.onerror=()=>{delete U[e],n(new Error("No se ha podido cargar el lector de Excel. Comprueba la conexión."))},document.head.append(a)})),V="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",G="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";let J=null;const W=(t,n)=>{e("impMsg").textContent=t,e("impMsg").className=n?"sin":"mute"}
-;async function importar(t){if(!J)return;const a=[...J.values()].map(e=>t?e:[e[0],"",e[2]]);e("impAcc").hidden=!0;try{for(let e=0;e<a.length;e+=4e3){W(`Guardando… ${Math.round(100*e/a.length)} % (no cierres la página)`);const t=e+4e3>=a.length,n=await j(()=>pedir({a:"cat",filas:a.slice(e,e+4e3),ini:0===e,fin:t}));t&&recibir(n)}W(`Listo: ${n(a.length)} productos cargados.`),pintaCods(!0)}catch(t){
-W("Se ha cortado a medias. Vuelve a intentarlo.",!0),e("impAcc").hidden=!1}}function pintaQR(){try{e("qr").replaceChildren((new ZXing.BrowserQRCodeSvgWriter).write(l(),200,200)),e("qr").firstChild.setAttribute("viewBox","0 0 200 200")}catch(t){e("qr").hidden=!0}}e("lista").onchange=async t=>{const a=t.target.files[0];if(t.target.value="",a){J=null,e("impAcc").hidden=!0,W("Leyendo el archivo…")
-;try{await Q(V);let t,o=await a.arrayBuffer(),i=a.name;if(/\.zip$/i.test(i)){await Q(G);const e=await JSZip.loadAsync(o),t=Object.keys(e.files).find(e=>/\.(xlsx?|csv)$/i.test(e));if(!t)throw new Error("El zip no lleva ningún Excel dentro.");o=await e.file(t).async("arraybuffer"),i=t}if(/\.(csv|txt)$/i.test(i)){let e=new TextDecoder("utf-8").decode(o)
-;e.includes("�")&&(e=new TextDecoder("windows-1252").decode(o)),t=XLSX.read(e,{type:"string",raw:!0})}else t=XLSX.read(o,{type:"array"});let r=null;for(const e of t.SheetNames){const n=XLSX.utils.sheet_to_json(t.Sheets[e],{header:1,raw:!0,defval:""});for(let e=0;e<Math.min(25,n.length)&&!r;e++){const t=n[e].map(e=>String(e).trim()),a=t.findIndex(e=>/\bean|barras|barcode/i.test(e));if(a<0)continue
-;const o=t.findIndex((e,t)=>t!==a&&/^(c[oó]d|ref|art[ií]c)/i.test(e)&&!/barras|ean|postal/i.test(e)),i=t.findIndex((e,t)=>t!==a&&t!==o&&/desc|nombre|denom/i.test(e));o<0&&i<0||(r={a:n.slice(e+1),ie:a,ic:o,ide:i,c:t})}if(r)break}if(!r)throw new Error("No encuentro las columnas. La primera fila tiene que tener una columna «EAN» y otra «Código» o «Descripción».");const c=new Map;for(const e of r.a){
-const t=e[r.ie],n="number"==typeof t?t.toFixed(0):/^\d[\d.,]*E\+\d+$/i.test(t)?"":String(t);for(const t of n.split(/[;,|\s]+/)){const n=limpiar(t);n.length<6||c.set(y(n),[n,r.ic<0?"":String(e[r.ic]).trim().slice(0,60),r.ide<0?"":String(e[r.ide]).trim().slice(0,90)])}}if(!c.size)throw new Error("La columna «"+r.c[r.ie]+"» no tiene códigos EAN completos.");J=c,
-W(`${n(c.size)} EAN encontrados. Código: ${r.ic<0?"no hay":"columna «"+r.c[r.ic]+"»"}. Nombre: ${r.ide<0?"no hay":"columna «"+r.c[r.ide]+"»"}. Si esos códigos son los del proveedor y no los vuestros, usa solo los nombres.`),e("impAcc").hidden=!1,e("impCod").hidden=r.ic<0,e("impNom").hidden=r.ide<0,e("impAcc").hidden=!1}catch(e){W(e&&e.message||"No se ha podido leer el archivo.",!0)}}},
-e("impCod").onclick=()=>importar(!0),e("impNom").onclick=()=>importar(!1),e("compartir").onclick=async()=>{if(navigator.share)try{await navigator.share({title:"Stock Vert",url:l()})}catch(e){}else try{await navigator.clipboard.writeText(l()),toast("Enlace copiado")}catch(e){toast("Copia la dirección de la barra del navegador")}},e("yo").value=r.yo,e("yo").onchange=()=>{
-r.yo=e("yo").value.trim().slice(0,40),c()},e("fCon").onsubmit=async t=>{t.preventDefault();const n=s(e("url").value);if(n){e("conMsg").textContent="Conectando…";try{const e=await pedir({a:"todo"},n);if("stock-vert"!==e.app)throw 0;r.id=n,d(),recibir(e),ir("contar")}catch(t){e("conMsg").textContent="No responde. Comprueba que al implementar pusiste «Quién tiene acceso: Cualquier usuario»."}
-}else e("conMsg").textContent="Esa dirección no es la del script. Tiene que empezar por https://script.google.com/macros/s/ y acabar en /exec."},addEventListener("hashchange",()=>{s(location.hash)&&s(location.hash)!==r.id&&location.reload()}),d(),b(r.filas),ir("mirar"),$(),navigator.permissions&&navigator.permissions.query&&navigator.permissions.query({name:"camera"}).then(e=>{
-N="granted"===e.state}).catch(()=>{})}</script>
+<script>{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nf=n=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:3});
+const red3=n=>Math.round(n*1000)/1000;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function hace(t){if(!t)return '';const d=new Date(t),h=new Date();h.setHours(0,0,0,0);const n=Math.round((h-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
+  return n<=0?'hoy':n===1?'ayer':n<31?`hace ${n} días`:d.toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'})}
+
+/* ---------- memoria del aparato ---------- */
+const LS='stock-vert';
+let L={id:'',yo:'',pend:[],filas:[],hoja:''};
+try{L={...L,...JSON.parse(localStorage.getItem(LS)||'{}')}}catch(e){}
+const persistir=()=>{try{localStorage.setItem(LS,JSON.stringify(L))}catch(e){}};
+const idDe=s=>{const m=/(?:\/s\/|^#?s-)([\w-]{30,})/.exec(String(s).trim());return m?m[1]:''};
+if(idDe(location.hash)&&idDe(location.hash)!==L.id){L={...L,id:idDe(location.hash),pend:[],filas:[],hoja:''};persistir()}
+const enlace=()=>location.href.split('#')[0]+'#s-'+L.id;
+/* la dirección se queda en el enlace para que funcione al añadirla a la pantalla de inicio */
+const fijar=()=>{if(L.id)history.replaceState(null,'','#s-'+L.id)};
+
+let asociar=null,S=new Map(),V=new Map(),vista='mirar',filtro='sin',maxFilas=100,ant=null,mirando=false;
+
+/* ---------- datos ---------- */
+function limpiar(s){let c=String(s??'').trim().replace(/\s+/g,'');if(/^\d{12}$/.test(c))c='0'+c;if(/^0\d{13}$/.test(c))c=c.slice(1);return c.slice(0,80)}
+const clave=c=>String(c).trim().toUpperCase();
+const cargar=f=>{S=new Map(f.map(r=>[clave(r[0]),{e:r[0],c:r[1],n:r[2],q:r[3],t:r[4],p:r[5],o:r[6]||''}]))};
+function aplicar(m,x){const k=clave(x.e);if(x.x){m.delete(k);return}
+  const a={...(m.get(k)||{e:x.e,c:'',n:'',q:0,t:0,p:'',o:''})};if(x.c!==undefined)a.c=x.c;if(x.n!==undefined)a.n=x.n;if(x.o!==undefined)a.o=x.o;
+  if(x.q!==undefined){if(x.s)a.q=Math.max(0,red3(a.q+x.s*x.q));else if(x.t>=a.t)a.q=x.q;if(x.t>=a.t){a.t=x.t;a.p=x.p}}m.set(k,a)}
+function calcular(){V=new Map(S);for(const x of L.pend)aplicar(V,x)}
+function mover(x){L.pend.push({...x,id:uid(),t:Date.now(),p:L.yo});persistir();pintar();enviar()}
+const otros=l=>String(l&&l.o||'').split(/[,;|\s]+/).filter(Boolean);
+/* el producto de un código: su EAN, tu código o cualquiera de los otros */
+function porCodigo(t){t=clave(t);if(V.has(t))return V.get(t);for(const l of V.values())if((l.c&&clave(l.c)===t)||(l.o&&otros(l).some(o=>clave(o)===t)))return l;return null}
+const nombre=l=>l.n||l.c||l.e;
+/* añade un código a un producto; si ese código ya estaba apuntado como otro producto, ofrece juntarlos */
+async function anadirCodigo(e,cod){
+  const c=limpiar(cod).replace(/[,;|]/g,''),l=V.get(clave(e));if(!l||c.length<2)return false;
+  const d=porCodigo(c);
+  if(d===l){toast('Este producto ya tiene ese código');return false}
+  if(d&&clave(d.e)!==clave(c)){toast('Ese código ya es de «'+nombre(d)+'»');return false}
+  if(d&&!await preguntar(`${c} ya está apuntado aparte, con ${nf(d.q)}. ¿Juntarlo con «${nombre(l)}»? Se sumarán las cantidades: ${nf(red3(l.q+d.q))}.`,'Juntar'))return false;
+  const a=V.get(clave(e)),x={e:a.e,o:[...otros(a),c,...(d?otros(d):[])].join(', ')};
+  if(d){mover({e:d.e,x:1});if(d.q){x.q=d.q;x.s=1}if(!a.c&&d.c)x.c=d.c;if(!a.n&&d.n)x.n=d.n}
+  ant=null;mover(x);toast('Código añadido a «'+nombre(V.get(clave(e)))+'»');return true}
+async function copiar(t){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(x){}a.remove()}toast(ok?'Copiado: '+t:'No se ha podido copiar')}
+
+/* ---------- red: una petición detrás de otra ---------- */
+let cadena=Promise.resolve(),error='',ok=false,reint=0,temp=0,pedida=false;
+async function pedir(d,id){const c=new AbortController(),k=setTimeout(()=>c.abort(),40000);
+  try{const r=await fetch(`https://script.google.com/macros/s/${id||L.id}/exec`,{method:'POST',body:JSON.stringify(d),signal:c.signal});const j=await r.json();if(!j.ok)throw new Error(j.error||'Error');return j}finally{clearTimeout(k)}}
+const turno=f=>{const p=cadena.then(f);cadena=p.catch(()=>{});return p};
+function recibir(j){L.filas=j.filas;L.hoja=/^https:\/\/docs\.google\.com\//.test(j.hoja)?j.hoja:'';cargar(j.filas);ok=true;error='';reint=0;persistir();pintar();if(H)pintaHoja()}
+const pausa=ms=>new Promise(r=>setTimeout(r,ms));
+function enviar(){estado();if(pedida||!L.id)return;pedida=true;clearTimeout(temp);
+  turno(async()=>{await pausa(L.pend.length?700:0);pedida=false;const env=L.pend.slice(0,200);
+    const j=await pedir(env.length?{a:'mov',movs:env}:{a:'todo'});const ids=new Set(env.map(x=>x.id));L.pend=L.pend.filter(x=>!ids.has(x.id));recibir(j);if(L.pend.length)enviar()})
+  .catch(()=>{pedida=false;error='x';temp=setTimeout(enviar,Math.min(60000,4000*2**reint++));estado()})}
+const refrescar=()=>{if(L.id&&!document.hidden)enviar()};
+setInterval(refrescar,45000);addEventListener('online',()=>{reint=0;refrescar()});
+function estado(){const n=L.pend.length;$('sync').textContent=!L.id?'':n?(error?`Sin conexión · ${n} por enviar`:'Guardando…'):error?'Sin conexión':ok?'Al día':'Cargando…'}
+
+/* ---------- pintar ---------- */
+const ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>';
+function fila(l){const k=otros(l).length;return `<div class="fw"><button class="fila" data-e="${esc(l.e)}"><span class="n${l.n||l.c?'':' sin'}">${esc(l.n||l.c||'Sin nombre')}</span><span class="s ean">${esc([l.n?l.c:'',l.e,k?`+${k} código${k>1?'s':''}`:''].filter(Boolean).join(' · '))}</span><span class="q big${l.q>0?'':' no'}">${l.q>0?nf(l.q):'No hay'}<small>${esc(hace(l.t))}</small></span></button><button class="cp" data-cp="${esc(l.e)}" aria-label="Copiar EAN ${esc(l.e)}" title="Copiar EAN">${ICO}</button></div>`}
+const plano=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function filtra(ls,t){const p=plano(t).split(/\s+/).filter(Boolean);return p.length?ls.filter(l=>{const x=plano(l.n+' '+l.c+' '+l.e+' '+l.o);return p.every(w=>x.includes(w))}):ls}
+function pintar(){
+  calcular();estado();const ls=[...V.values()],sin=ls.filter(l=>!l.c).length;$('nSin').hidden=!sin;$('nSin').textContent=sin;
+  if(!L.id)return;
+  if(vista==='mirar'){const q=$('q').value.trim(),f=filtra(ls,q).sort((a,b)=>(a.n||a.c?0:1)-(b.n||b.c?0:1)||(a.n||a.c||a.e).localeCompare(b.n||b.c||b.e,'es',{numeric:true}));
+    $('cuantos').textContent=q?`${nf(f.length)} de ${nf(ls.length)} productos`:ls.length?`${nf(ls.length)} productos en el almacén`:'';
+    $('filas').innerHTML=f.length?f.slice(0,maxFilas).map(fila).join(''):`<p class="vacio">${q?'No está apuntado en el almacén.':ok?'Todavía no hay nada. Ve a «Escanear» y empieza por el primer producto.':'Cargando el almacén…'}</p>`;$('mas').hidden=f.length<=maxFilas}
+  if(vista==='contar'){const u=ls.filter(l=>l.t).sort((a,b)=>b.t-a.t).slice(0,5);$('ult').innerHTML=u.length?u.map(fila).join(''):'<p class="vacio">Aquí irá saliendo lo que escanees.</p>';$('deshacer').hidden=!ant}
+  if(vista==='codigos'){pintaCods();$('aHoja').hidden=!L.hoja;if(L.hoja)$('aHoja').href=L.hoja}
+}
+function filaCod(l){const g=/^\d{8,14}$/.test(l.e),d=document.createElement('div');d.className='cod';d.dataset.k=clave(l.e);d.dataset.e=l.e;
+  d.innerHTML=`<div><span class="ean">${esc(l.e)}</span><span class="enl"><button data-cp="${esc(l.e)}">Copiar EAN</button>${g?`<a href="https://www.google.com/search?q=${encodeURIComponent(l.e)}" target="_blank" rel="noopener">Buscar qué es</a>`:''}<button data-mas="${esc(l.e)}">Más códigos</button></span></div><input class="ic" value="${esc(l.c)}" placeholder="Tu código" aria-label="Tu código para ${esc(l.e)}" autocomplete="off" autocapitalize="characters" enterkeyhint="next"><input class="in" value="${esc(l.n)}" placeholder="Nombre" aria-label="Nombre para ${esc(l.e)}" autocomplete="off">`;return d}
+function pintaCods(nuevo){const box=$('cods');if(nuevo||box.querySelector('.vacio'))box.textContent='';
+  const ya=new Set([...box.children].map(d=>d.dataset.k)),t=[...V.values()].sort((a,b)=>b.t-a.t),l=filtro==='sin'?t.filter(x=>!x.c):filtra(t,$('qc').value);
+  /* las filas ya puestas no se mueven mientras se escribe */
+  for(const x of l.slice(0,200))if(!ya.has(clave(x.e)))box.append(filaCod(x));
+  if(!box.children.length)box.innerHTML=`<p class="vacio">${filtro==='sin'?(V.size?'Todos los productos tienen código.':'Cuando escanees productos nuevos, aparecerán aquí.'):'Nada que mostrar.'}</p>`}
+$('cods').addEventListener('change',e=>{const d=e.target.closest('.cod');if(!d)return;const c=d.querySelector('.ic').value.trim(),n=d.querySelector('.in').value.trim(),l=V.get(d.dataset.k);
+  if(!l||l.c!==c||l.n!==n){mover({e:d.dataset.e,c,n});d.classList.add('ok')}});
+$('cods').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const a=[...$('cods').querySelectorAll('.'+e.target.className)],n=a[a.indexOf(e.target)+1];if(n)n.focus();else e.target.blur()});
+function filtrar(f){filtro=f;$('fSin').setAttribute('aria-pressed',f==='sin');$('fTodos').setAttribute('aria-pressed',f!=='sin');$('qc').hidden=f==='sin';pintaCods(true)}
+$('fSin').onclick=()=>filtrar('sin');$('fTodos').onclick=()=>filtrar('todos');$('qc').oninput=()=>pintaCods(true);
+
+function ir(v){vista=v;mirando=false;asociar=null;$('asocia').hidden=true;pararCam();scrollTo(0,0);for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.v===v);
+  $('conecta').hidden=!!L.id;document.querySelector('nav').hidden=!L.id;
+  for(const s of ['mirar','contar','codigos'])$('v-'+s).hidden=!L.id||s!==v;$('visorBox').hidden=!L.id||v!=='contar';
+  if(v==='codigos'){$('cods').textContent='';if(L.id)pintaQR()}pintar()}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){ir(b.dataset.v);if(b.dataset.v==='contar'&&camOk)abrirCam()}};
+let camOk=false;
+$('qCam').onclick=()=>{mirando=!cam;$('visorBox').hidden=!mirando;if(mirando){$('q').value='';abrirCam()}else pararCam()};
+/* al mirar, escanear solo busca; al escanear, abre la cantidad */
+function leido(r){if(asociar){const e=asociar;finAsociar();anadirCodigo(e,r).then(()=>{abrir(e);verOtros()});return}
+  if(vista==='mirar'){const l=porCodigo(r);$('q').value=l?l.e:r;mirando=false;pararCam();$('visorBox').hidden=true;maxFilas=100;pintar();if(!l)toast('No está apuntado en el almacén')}else abrir(r)}
+
+/* escanear un código para añadirlo a un producto */
+function finAsociar(){asociar=null;$('asocia').hidden=true;if(vista!=='contar'){pararCam();$('visorBox').hidden=true}}
+function empezarAsociar(){const l=V.get(clave(H.e));cerrarHoja();if(vista==='mirar'){mirando=false}asociar=l.e;$('asTxt').textContent='Escanea el otro código de «'+nombre(l)+'»';$('asocia').hidden=false;$('visorBox').hidden=false;scrollTo(0,0);if(!cam)abrirCam()}
+$('asNo').onclick=finAsociar;
+
+let tT;function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('toast').hidden=true,2600)}
+function preguntar(t,si){return new Promise(res=>{$('dTxt').textContent=t;$('dSi').textContent=si;const d=$('dlg');let r=false;$('dSi').onclick=()=>{r=true;d.close()};$('dNo').onclick=()=>d.close();d.onclose=()=>res(r);d.showModal()})}
+function aviso(t,mal){$('aviso').textContent=t;$('aviso').className=mal?'mal':'mute'}
+
+/* ---------- hoja de cantidad ---------- */
+let H=null;
+$('pad').innerHTML=['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(x=>`<button data-n="${x}"${x==='⌫'?' aria-label="Borrar cifra"':''}>${x}</button>`).join('');
+function abrir(cod){
+  let e=limpiar(cod);if(e.length<2){aviso('Ese código es demasiado corto.',true);return}
+  const p=porCodigo(e);if(p)e=p.e;
+  const h=H={e,txt:'',m:0,sug:null};$('hoja').hidden=false;$('hoja').scrollTop=0;$('poner').hidden=true;$('otros').hidden=true;document.activeElement&&document.activeElement.blur();pintaHoja();
+  if(!V.has(clave(e))&&navigator.onLine!==false)pedir({a:'busca',e}).then(j=>{if(H===h&&j.r){h.sug=j.r;pintaHoja()}}).catch(()=>{});
+}
+const cifra=()=>/\d/.test(H.txt)?red3(parseFloat(H.txt.replace(',','.'))):null;
+function pintaHoja(){const l=V.get(clave(H.e)),i=l||{c:'',n:'',...(H.sug||{})},q=cifra();
+  $('pTit').textContent=i.n||i.c||(l?'Sin nombre':'Producto nuevo');$('pSub').textContent=[i.n?i.c:'',H.e].filter(Boolean).join(' · ');
+  $('pYa').hidden=!l;if(l)$('pYa').textContent=`Ahora hay ${nf(l.q)}${l.t?' · apuntado '+hace(l.t):''}${l.p?' · '+l.p:''}`;
+  $('ponBtn').textContent=i.c||i.n?'Cambiar código o nombre':'Ponerle código o nombre';$('ponBtn').hidden=!$('poner').hidden;$('masBtn').textContent=l?(otros(l).length?`Más códigos (${otros(l).length})`:'Más códigos'):'Ya lo tengo con otro código';$('masBtn').hidden=!$('otros').hidden||(!l&&!V.size);$('cancel').textContent=$('otros').hidden?'Cancelar':'Cerrar';
+  $('modo').hidden=!l;for(const b of $('modo').children)b.setAttribute('aria-pressed',+b.dataset.m===H.m);
+  $('canLbl').textContent=!H.m?'Cantidad que hay':q==null?(H.m>0?'¿Cuántos añades?':'¿Cuántos sacas?'):`Quedarán ${nf(Math.max(0,red3(l.q+H.m*q)))}`;
+  $('num').textContent=H.txt;$('sig').textContent=vista==='contar'?'Siguiente':'Guardar';$('sig').disabled=q==null&&$('poner').hidden;$('quitar').hidden=!l||vista==='contar'}
+$('modo').onclick=e=>{const b=e.target.closest('button');if(b){H.m=+b.dataset.m;pintaHoja()}};
+function tecla(x){if(!H)return;if(x==='⌫')H.txt=H.txt.slice(0,-1);else if(x===','){if(!H.txt.includes(','))H.txt=(H.txt||'0')+','}else if(H.txt.replace(',','').length<6)H.txt=(H.txt==='0'?'':H.txt)+x;pintaHoja()}
+$('pad').onclick=e=>{const b=e.target.closest('button');if(b)tecla(b.dataset.n)};
+$('ponBtn').onclick=()=>{const i=V.get(clave(H.e))||H.sug||{c:'',n:''};$('pCod').value=i.c;$('pNom').value=i.n;$('poner').hidden=false;pintaHoja();$('pCod').focus()};
+/* más códigos: si el producto existe, se le añaden; si es nuevo, se elige a cuál pertenece */
+function verOtros(){if(!H)return;$('otros').hidden=false;$('oIn').value='';pintaOtros();pintaHoja()}
+function pintaOtros(){const l=V.get(clave(H.e));$('oIn').placeholder=l?'Otro EAN o código':'Busca el producto';$('oIn').setAttribute('aria-label',$('oIn').placeholder);$('oAdd').hidden=$('oCam').hidden=!l;
+  if(l)$('oLis').innerHTML=otros(l).map(o=>`<button class="chip ean" data-q="${esc(o)}" aria-label="Quitar ${esc(o)}">${esc(o)} ✕</button>`).join('');
+  else{const f=filtra([...V.values()],$('oIn').value).sort((a,b)=>b.t-a.t).slice(0,5);$('oLis').innerHTML=f.map(x=>`<button class="res" data-a="${esc(x.e)}">${esc([nombre(x),x.n?x.c:'',nombre(x)===x.e?'':x.e].filter(Boolean).join(' · '))}</button>`).join('')||'<span>Ninguno coincide.</span>'}}
+$('masBtn').onclick=verOtros;$('pCopiar').onclick=()=>copiar(H.e);
+$('oIn').oninput=()=>{if(!V.has(clave(H.e)))pintaOtros()};
+$('oAdd').onclick=async()=>{const h=H,v=$('oIn').value;if(v.trim()&&await anadirCodigo(h.e,v)&&H===h){$('oIn').value='';pintaOtros();pintaHoja()}};
+$('oIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();if(V.has(clave(H.e)))$('oAdd').click()}};
+$('oCam').onclick=empezarAsociar;
+$('oLis').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const h=H;
+  if(b.dataset.a){if(await anadirCodigo(b.dataset.a,h.e)&&H===h)abrir(b.dataset.a);return}
+  if(await preguntar('¿Quitar el código '+b.dataset.q+' de este producto?','Quitar')){mover({e:h.e,o:otros(V.get(clave(h.e))).filter(o=>o!==b.dataset.q).join(', ')});if(H===h){pintaOtros();pintaHoja()}}};
+function cerrarHoja(){H=null;$('hoja').hidden=true;visto=Date.now();pintar()}
+function siguiente(){if(!H||$('sig').disabled)return;const q=cifra(),l=V.get(clave(H.e)),x={e:H.e};
+  if(q!=null){x.q=q;if(H.m&&l)x.s=H.m}
+  if(!$('poner').hidden){x.c=$('pCod').value.trim();x.n=$('pNom').value.trim()}else if(!l&&H.sug){x.c=H.sug.c;x.n=H.sug.n}
+  if(q==null&&!l)x.q=0;
+  ant={e:H.e,l};mover(x);const f=V.get(clave(H.e));cerrarHoja();toast(`${f.n||f.c||f.e}: ${nf(f.q)}`)}
+$('sig').onclick=siguiente;$('cancel').onclick=cerrarHoja;
+$('deshacer').onclick=()=>{if(!ant)return;const {e,l}=ant;ant=null;mover(l?{e,q:l.q,c:l.c,n:l.n,o:l.o}:{e,x:1});toast('Deshecho')};
+$('quitar').onclick=async()=>{const h=H;if(await preguntar('¿Quitar este producto de la lista? Si solo se ha acabado, mejor pon 0.','Quitar')){ant=null;mover({e:h.e,x:1});cerrarHoja()}};
+addEventListener('keydown',e=>{if(!H||$('dlg').open)return;if(e.key==='Escape'){cerrarHoja();return}
+  if(e.target.closest('input')){if(e.key==='Enter'){e.preventDefault();e.target.blur()}return}
+  if(/^\d$/.test(e.key))tecla(e.key);else if(e.key===','||e.key==='.')tecla(',');else if(e.key==='Backspace')tecla('⌫');else if(e.key==='Enter'){e.preventDefault();siguiente()}});
+document.querySelector('main').addEventListener('click',e=>{const c=e.target.closest('[data-cp]');if(c){copiar(c.dataset.cp);return}const g=e.target.closest('[data-mas]');if(g){abrir(g.dataset.mas);verOtros();return}const f=e.target.closest('.fila');if(f)abrir(f.dataset.e)});
+$('fMan').onsubmit=e=>{e.preventDefault();const v=$('manual').value;$('manual').value='';if(v.trim())abrir(v)};
+$('q').oninput=()=>{maxFilas=100;pintar()};$('mas').onclick=()=>{maxFilas+=200;pintar()};
+
+/* ---------- lector ---------- */
+let lector=null,nativo=null,cam=null,ultimo='',veces=0,tUlt=0,bloq='',visto=0,vuelta=0,audio=null;
+const lz=document.createElement('canvas'),gx=lz.getContext('2d',{willReadFrequently:true});
+function preparar(){if(lector||typeof ZXing==='undefined')return;const F=ZXing.BarcodeFormat,h=new Map();
+  h.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[F.EAN_13,F.EAN_8,F.UPC_A,F.CODE_128]);h.set(ZXing.DecodeHintType.TRY_HARDER,true);
+  lector=new ZXing.MultiFormatReader();lector.setHints(h)}
+if('BarcodeDetector' in window)BarcodeDetector.getSupportedFormats().then(f=>{const q=['ean_13','ean_8','upc_a','code_128'].filter(x=>f.includes(x));if(q.includes('ean_13'))nativo=new BarcodeDetector({formats:q})}).catch(()=>{});
+/* lee un recorte (sx,sy,sw,sh) de la imagen; rot = código en vertical */
+function leer(src,sx,sy,sw,sh,rot,max){
+  preparar();if(!lector)return null;const k=Math.min(1,max/Math.max(sw,sh)),w=Math.round(sw*k),h=Math.round(sh*k);
+  lz.width=rot?h:w;lz.height=rot?w:h;gx.setTransform(1,0,0,1,0,0);
+  if(rot){gx.translate(h,0);gx.rotate(Math.PI/2)}gx.drawImage(src,sx,sy,sw,sh,0,0,w,h);
+  const W=lz.width,A=lz.height,d=gx.getImageData(0,0,W,A).data,l=new Uint8ClampedArray(W*A);
+  for(let i=0,j=0;i<l.length;i++,j+=4)l[i]=(d[j]*306+d[j+1]*601+d[j+2]*117)>>10;
+  try{return lector.decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.RGBLuminanceSource(l,W,A)))).getText()}catch(e){return null}
+}
+function pitido(){try{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=1250;g.gain.value=.12;o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.09)}catch(e){}try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+async function mirar(){
+  if(!cam)return;const v=$('video');
+  if(!H&&v.videoWidth&&!$('dlg').open){
+    let r=null;const W=v.videoWidth,A=v.videoHeight;vuelta++;
+    /* solo la parte del vídeo que se ve en pantalla */
+    const c=v.getBoundingClientRect(),e=Math.max(c.width/W,c.height/A)||1,vw=Math.min(W,c.width/e),vh=Math.min(A,c.height/e);
+    if(nativo){try{const x=await nativo.detect(v);
+      const m=x.find(b=>{const q=b.boundingBox;return Math.abs(q.x+q.width/2-W/2)<vw*.45&&Math.abs(q.y+q.height/2-A/2)<vh*.3});r=m?m.rawValue:null}catch(x){nativo=null}}
+    else if(vuelta%3)r=leer(v,(W-vw*.9)/2,(A-vh*.44)/2,vw*.9,vh*.44,false,vuelta%3===1?1000:1500);
+    else{const s=Math.min(vw,vh)*.9;r=leer(v,(W-s*.5)/2,(A-s)/2,s*.5,s,true,1000)}
+    if(r&&cam&&!H){r=limpiar(r);const t=Date.now();
+      if(r===bloq&&t-visto<1200)visto=t;
+      else if(r===ultimo&&t-tUlt<1500){bloq=r;ultimo='';visto=t;pitido();leido(r)}
+      else{ultimo=r;tUlt=t}}
+  }
+  if(cam)setTimeout(mirar,H?250:60);
+}
+async function abrirCam(){
+  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}
+  $('abrirCam').disabled=true;aviso('Abriendo la cámara…');
+  try{
+    if(!navigator.mediaDevices)throw {name:'NotAllowedError'};
+    const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+    const v=$('video'),t=s.getVideoTracks()[0];cam=s;v.srcObject=s;v.hidden=false;$('marco').hidden=$('camCtl').hidden=false;$('ini').hidden=true;$('sinCam').hidden=true;
+    await v.play();aviso('Pon el código dentro del marco, a un palmo de distancia.');
+    try{const c=t.getCapabilities?t.getCapabilities():{};
+      if(c.zoom&&c.zoom.max>=1.8)await t.applyConstraints({advanced:[{zoom:Math.max(c.zoom.min||1,1.8)}]});
+      $('luz').hidden=!c.torch}catch(e){}
+    t.onended=()=>pararCam();mirar();
+  }catch(e){pararCam();$('sinCam').hidden=false;
+    aviso(e&&e.name==='NotFoundError'?'Este aparato no tiene cámara. Escribe el EAN o usa un lector conectado.':'No se ha podido abrir la cámara. Permite la cámara y vuelve a intentarlo.',true)}
+  $('abrirCam').disabled=false;
+}
+function pararCam(){if(cam){for(const t of cam.getTracks())t.stop();aviso('')}cam=null;$('video').srcObject=null;$('video').hidden=$('marco').hidden=$('camCtl').hidden=true;$('ini').hidden=false;$('abrirCam').textContent='Abrir cámara'}
+$('abrirCam').onclick=abrirCam;$('parar').onclick=pararCam;
+let luz=false;$('luz').onclick=async()=>{try{luz=!luz;await cam.getVideoTracks()[0].applyConstraints({advanced:[{torch:luz}]})}catch(e){$('luz').hidden=true}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pararCam();else refrescar()});
+$('foto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;aviso('Leyendo el código…');
+  const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const W=i.naturalWidth,A=i.naturalHeight;let r=null;
+    for(const m of [1400,900,2200])for(const rot of [false,true])r=r||leer(i,0,0,W,A,rot,m);
+    if(r)leido(r);else aviso('No he podido leer el código. Hazla más de cerca y con luz, o escríbelo.',true)}
+  catch(x){aviso('No se ha podido abrir la foto.',true)}finally{URL.revokeObjectURL(u)}};
+
+
+/* ---------- cargar lista ---------- */
+const libs={};const lib=u=>libs[u]||(libs[u]=new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete libs[u];ko(new Error('No se ha podido cargar el lector de Excel. Comprueba la conexión.'))};document.head.append(s)}));
+const XL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',ZIP='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+
+let imp=null;const im=(t,m)=>{$('impMsg').textContent=t;$('impMsg').className=m?'sin':'mute'};
+$('lista').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;imp=null;$('impAcc').hidden=true;im('Leyendo el archivo…');
+  try{await lib(XL);let b=await f.arrayBuffer(),nom=f.name;
+    if(/\.zip$/i.test(nom)){await lib(ZIP);const z=await JSZip.loadAsync(b),n=Object.keys(z.files).find(x=>/\.(xlsx?|csv)$/i.test(x));if(!n)throw new Error('El zip no lleva ningún Excel dentro.');b=await z.file(n).async('arraybuffer');nom=n}
+    let wb;if(/\.(csv|txt)$/i.test(nom)){let t=new TextDecoder('utf-8').decode(b);if(t.includes('\ufffd'))t=new TextDecoder('windows-1252').decode(b);wb=XLSX.read(t,{type:'string',raw:true})}else wb=XLSX.read(b,{type:'array'});
+    let r=null;
+    for(const s of wb.SheetNames){const a=XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1,raw:true,defval:''});
+      for(let i=0;i<Math.min(25,a.length)&&!r;i++){const c=a[i].map(x=>String(x).trim()),ie=c.findIndex(x=>/\bean|barras|barcode/i.test(x));if(ie<0)continue;
+        const ic=c.findIndex((x,j)=>j!==ie&&/^(c[oó]d|ref|art[ií]c)/i.test(x)&&!/barras|ean|postal/i.test(x)),ide=c.findIndex((x,j)=>j!==ie&&j!==ic&&/desc|nombre|denom/i.test(x));if(ic<0&&ide<0)continue;
+        r={a:a.slice(i+1),ie,ic,ide,c}}if(r)break}
+    if(!r)throw new Error('No encuentro las columnas. La primera fila tiene que tener una columna «EAN» y otra «Código» o «Descripción».');
+    const its=new Map();
+    for(const x of r.a){const v=x[r.ie],t=typeof v==='number'?v.toFixed(0):/^\d[\d.,]*E\+\d+$/i.test(v)?'':String(v);
+      for(const y of t.split(/[;,|\s]+/)){const c=limpiar(y);if(c.length<6)continue;its.set(clave(c),[c,r.ic<0?'':String(x[r.ic]).trim().slice(0,60),r.ide<0?'':String(x[r.ide]).trim().slice(0,90)])}}
+    if(!its.size)throw new Error('La columna «'+r.c[r.ie]+'» no tiene códigos EAN completos.');
+    imp=its;im(`${nf(its.size)} EAN encontrados. Código: ${r.ic<0?'no hay':'columna «'+r.c[r.ic]+'»'}. Nombre: ${r.ide<0?'no hay':'columna «'+r.c[r.ide]+'»'}. Si esos códigos son los del proveedor y no los vuestros, usa solo los nombres.`);
+    $('impAcc').hidden=false;$('impCod').hidden=r.ic<0;$('impNom').hidden=r.ide<0;$('impAcc').hidden=false;
+  }catch(x){im(x&&x.message||'No se ha podido leer el archivo.',true)}};
+
+async function importar(con){if(!imp)return;const f=[...imp.values()].map(r=>con?r:[r[0],'',r[2]]);$('impAcc').hidden=true;
+  try{for(let i=0;i<f.length;i+=4000){im(`Guardando… ${Math.round(100*i/f.length)} % (no cierres la página)`);const u=i+4000>=f.length;const j=await turno(()=>pedir({a:'cat',filas:f.slice(i,i+4000),ini:i===0,fin:u}));if(u)recibir(j)}
+    im(`Listo: ${nf(f.length)} productos cargados.`);pintaCods(true)}
+  catch(e){im('Se ha cortado a medias. Vuelve a intentarlo.',true);$('impAcc').hidden=false}}
+$('impCod').onclick=()=>importar(true);$('impNom').onclick=()=>importar(false);
+
+/* ---------- conectar y compartir ---------- */
+function pintaQR(){try{$('qr').replaceChildren(new ZXing.BrowserQRCodeSvgWriter().write(enlace(),200,200));const s=$('qr').firstChild;s.setAttribute('viewBox','0 0 200 200')}catch(e){$('qr').hidden=true}}
+$('compartir').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'Stock Vert',url:enlace()})}catch(e){}return}
+  try{await navigator.clipboard.writeText(enlace());toast('Enlace copiado')}catch(e){toast('Copia la dirección de la barra del navegador')}};
+$('yo').value=L.yo;$('yo').onchange=()=>{L.yo=$('yo').value.trim().slice(0,40);persistir()};
+$('fCon').onsubmit=async e=>{e.preventDefault();const id=idDe($('url').value);if(!id){$('conMsg').textContent='Esa dirección no es la del script. Tiene que empezar por https://script.google.com/macros/s/ y acabar en /exec.';return}
+  $('conMsg').textContent='Conectando…';try{const j=await pedir({a:'todo'},id);if(j.app!=='stock-vert')throw 0;L.id=id;fijar();recibir(j);ir('contar')}
+  catch(x){$('conMsg').textContent='No responde. Comprueba que al implementar pusiste «Quién tiene acceso: Cualquier usuario».'}};
+addEventListener('hashchange',()=>{if(idDe(location.hash)&&idDe(location.hash)!==L.id)location.reload()});
+
+fijar();cargar(L.filas);ir('mirar');refrescar();
+if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'camera'}).then(p=>{camOk=p.state==='granted'}).catch(()=>{});
+}</script>
 </body>
 </html>
