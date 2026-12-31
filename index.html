@@ -82,11 +82,12 @@
 </div>
 </section>
 </main>
-<style>#hoja{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;overflow-y:auto}.prod{background:#120d0d;color:#fff;padding:18px max(4vw,16px)}.prod>*,.tec{max-width:520px;margin-inline:auto;width:100%}.prod .big{font-size:32px;overflow-wrap:anywhere}.prod p{margin:4px auto 0;color:#e9dedd;overflow-wrap:anywhere}.prod .ya{color:#fff;font-weight:600;background:var(--red);border-radius:6px;padding:7px 11px;margin-top:10px}.prod .link{color:#ff9a9a}.poner{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;margin-top:8px}.mad{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}.mad label{grid-column:1/-1;font-size:14px;color:#e9dedd}#pNom,.in{text-transform:uppercase}#pNom::placeholder,.in::placeholder{text-transform:none}.poner input{color:#fff;background:#2b2221;border-color:#6a5553}.tec{flex:1;display:flex;flex-direction:column;padding:10px 16px 18px;gap:10px}.can{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:3px solid var(--red);min-height:64px}#num{font-size:56px;line-height:1.1}.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1;max-height:360px;min-height:220px}.pad button{border:0;border-radius:8px;background:var(--soft);font:600 28px "Barlow Semi Condensed",Barlow,sans-serif;cursor:pointer;touch-action:manipulation;min-height:48px}.pad button:active{background:var(--line)}.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px}.fin .btn{min-height:62px;font-size:20px}.tec .fin{position:sticky;bottom:0;background:var(--bg);padding:6px 0}.tec .seg{margin:0}.sc{display:flex;gap:8px;align-items:center}.sc span{flex:1.1;font-size:14px;line-height:1.2;color:var(--mute)}.sc button{flex:1;min-height:54px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-weight:700;font-size:19px;cursor:pointer}.sc button[aria-pressed=true]{background:#120d0d;color:#fff;border-color:#120d0d}.tec .seg .btn{min-height:44px}#toast{position:fixed;left:50%;top:14px;pointer-events:none;transform:translateX(-50%);background:#120d0d;color:#fff;border:1px solid #6a5553;padding:12px 18px;border-radius:8px;font-weight:600;z-index:12;width:max-content;max-width:92vw}#dlg{border:0;border-radius:10px;background:var(--bg);color:var(--ink);padding:22px;max-width:min(420px,92vw)}#dlg::backdrop{background:#000a}</style>
+<style>#hoja{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;overflow-y:auto}.prod{background:#120d0d;color:#fff;padding:18px max(4vw,16px)}.prod>*,.tec{max-width:520px;margin-inline:auto;width:100%}.prod .big{font-size:32px;overflow-wrap:anywhere}.prod p{margin:4px auto 0;color:#e9dedd;overflow-wrap:anywhere}.prod .ya{color:#fff;font-weight:600;background:var(--red);border-radius:6px;padding:7px 11px;margin-top:10px}.prod .link{color:#ff9a9a}.poner{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;margin-top:8px}.mad{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}.mad label{grid-column:1/-1;font-size:14px;color:#e9dedd}#pNom,.in{text-transform:uppercase}#pNom::placeholder,.in::placeholder{text-transform:none}#prov{margin-top:8px}#prov input,.poner input{color:#fff;background:#2b2221;border-color:#6a5553}.tec{flex:1;display:flex;flex-direction:column;padding:10px 16px 18px;gap:10px}.can{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:3px solid var(--red);min-height:64px}#num{font-size:56px;line-height:1.1}.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1;max-height:360px;min-height:220px}.pad button{border:0;border-radius:8px;background:var(--soft);font:600 28px "Barlow Semi Condensed",Barlow,sans-serif;cursor:pointer;touch-action:manipulation;min-height:48px}.pad button:active{background:var(--line)}.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px}.fin .btn{min-height:62px;font-size:20px}.tec .fin{position:sticky;bottom:0;background:var(--bg);padding:6px 0}.tec .seg{margin:0}.sc{display:flex;gap:8px;align-items:center}.sc span{flex:1.1;font-size:14px;line-height:1.2;color:var(--mute)}.sc button{flex:1;min-height:54px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-weight:700;font-size:19px;cursor:pointer}.sc button[aria-pressed=true]{background:#120d0d;color:#fff;border-color:#120d0d}.tec .seg .btn{min-height:44px}#toast{position:fixed;left:50%;top:14px;pointer-events:none;transform:translateX(-50%);background:#120d0d;color:#fff;border:1px solid #6a5553;padding:12px 18px;border-radius:8px;font-weight:600;z-index:12;width:max-content;max-width:92vw}#dlg{border:0;border-radius:10px;background:var(--bg);color:var(--ink);padding:22px;max-width:min(420px,92vw)}#dlg::backdrop{background:#000a}</style>
 <div id="hoja" role="dialog" aria-modal="true" aria-labelledby="pTit" hidden>
 <div class="prod">
 <div class="big" id="pTit"></div><p id="pSub"></p><p class="ya" id="pYa" hidden></p>
 <div class="enl"><button class="link" id="pCopiar">Copiar EAN</button><button class="link" id="ponBtn">Ponerle código ahora</button><button class="link" id="masBtn">Más códigos</button></div>
+<div class="mad" id="prov" hidden><label for="pProv">Código del proveedor (ahora o más tarde)</label><input id="pProv" class="ean" autocomplete="off" autocapitalize="characters"><button class="chip" id="provCam">Escanearlo</button></div>
 <div class="otros" id="otros" hidden><div><input id="oIn" autocomplete="off" autocapitalize="characters"><button class="btn" id="oAdd">Añadir</button><button class="chip" id="oCam">Escanearlo</button></div><div id="oLis"></div></div>
 <div class="poner" id="poner" hidden><input id="pCod" aria-label="Tu código" placeholder="Tu código" autocomplete="off" autocapitalize="characters"><input id="pNom" aria-label="Nombre" placeholder="Nombre (opcional)" autocomplete="off"><div class="mad" id="mad"><label for="pMad">Código principal (EAN o código de proveedor)</label><input id="pMad" class="ean" autocomplete="off" autocapitalize="characters"><button class="chip" id="madCam">Escanearlo</button></div></div>
 </div>
@@ -140,17 +141,22 @@ const otros=l=>String(l&&l.o||'').split(/[,;|\s]+/).filter(Boolean);
 /* el producto de un código: su EAN, tu código o cualquiera de los otros */
 function porCodigo(t){t=clave(t);if(V.has(t))return V.get(t);for(const l of V.values())if((l.c&&clave(l.c)===t)||(l.o&&otros(l).some(o=>clave(o)===t)))return l;return null}
 const nombre=l=>l.n||l.c||l.e;
+/* vuestros códigos: palabra + medida (BROCA3,9X19, LACA75). Si el producto aún va con el vuestro, le falta el del proveedor */
+const propio=t=>/^\p{L}{2,}[.-]?\d+([.,]\d+)?([X*]\d+([.,]\d+)?)+\p{L}{0,3}$/iu.test(t)||/^\p{L}{4,}\d+([.,]\d+)?\p{L}{0,2}$/iu.test(t);
+const titulo=t=>{const m=/^(\p{L}{2,})[.-]?(\d+([.,]\d+)?([X*]\d+([.,]\d+)?)+\p{L}{0,3})$/iu.exec(t);return m?`TORNILLO ${m[1]} ${m[2]}`.toUpperCase():''};
+const falta=l=>!!l&&propio(l.e)&&(!l.c||clave(l.c)===clave(l.e));
 /* añade un código a un producto; si ese código ya estaba apuntado como otro producto, ofrece juntarlos */
 async function anadirCodigo(e,cod){
-  const c=limpiar(cod).replace(/[,;|]/g,''),l=V.get(clave(e));if(!l||c.length<2)return false;
-  const d=porCodigo(c),sc=d&&(sinC(d.q)||sinC(l.q)),suma=d&&(sc?(hayQ(d.q)||hayQ(l.q)?'HAY':'NO HAY'):red3(l.q+d.q));
+  const c0=limpiar(cod),c=c0.replace(/,/g,'.').replace(/[;|]/g,''),l=V.get(clave(e));if(!l||c.length<2)return false;
+  if(falta(l)&&!propio(c0))return !!await cambiarMadre(e,cod);
+  const d=porCodigo(c0),sc=d&&(sinC(d.q)||sinC(l.q)),suma=d&&(sc?(hayQ(d.q)||hayQ(l.q)?'HAY':'NO HAY'):red3(l.q+d.q));
   if(d===l){toast('Este producto ya tiene ese código');return false}
-  if(d&&clave(d.e)!==clave(c)){toast('Ese código ya es de «'+nombre(d)+'»');return false}
-  if(d&&!await preguntar(`${c} ya está apuntado aparte, con «${verQ(d.q)}». ¿Juntarlo con «${nombre(l)}»? Quedará: ${verQ(suma)}.`,'Juntar'))return false;
+  if(d&&clave(d.e)!==clave(c0)){toast('Ese código ya es de «'+nombre(d)+'»');return false}
+  if(d&&!await preguntar(`${c0} ya está apuntado aparte, con «${verQ(d.q)}». ¿Juntarlo con «${nombre(l)}»? Quedará: ${verQ(suma)}.`,'Juntar'))return false;
   const a=V.get(clave(e)),x={e:a.e,o:[...otros(a),c,...(d?otros(d):[])].join(', ')};
   if(d){mover({e:d.e,x:1});if(sc)x.q=suma;else if(d.q){x.q=d.q;x.s=1}if(!a.c&&d.c)x.c=d.c;if(!a.n&&d.n)x.n=d.n}
   /* un código con letras, si el producto aún no tiene el vuestro, es vuestro código */
-  if(/\D/.test(c)&&!a.c&&!(d&&d.c)){x.c=c;x.o=[...otros(a),...(d?otros(d):[])].join(', ')}
+  if(/\D/.test(c)&&!a.c&&(!(d&&d.c)||clave(d.c)===clave(c0))){x.c=c0;x.o=[...otros(a),...(d?otros(d):[])].join(', ')}
   ant=null;mover(x);toast('Código añadido a «'+nombre(V.get(clave(e)))+'»');return true}
 /* cambia el código principal; el anterior no se pierde: queda como vuestro código o como otro código */
 async function cambiarMadre(e,nuevo){
@@ -179,11 +185,11 @@ function estado(){const n=L.pend.length;$('sync').textContent=!L.id?'':n?(error?
 
 /* ---------- pintar ---------- */
 const ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>';
-function fila(l){const k=otros(l).length;return `<div class="fw"><button class="fila" data-e="${esc(l.e)}"><span class="n${l.n||l.c?'':' sin'}">${esc(l.n||l.c||'Sin nombre')}</span><span class="s ean">${esc([l.n?l.c:'',l.e,k?`+${k} código${k>1?'s':''}`:''].filter(Boolean).join(' · '))}</span><span class="q big${hayQ(l.q)?'':' no'}">${hayQ(l.q)?verQ(l.q):'No hay'}<small>${esc(hace(l.t))}</small></span></button><button class="cp" data-cp="${esc(l.e)}" aria-label="Copiar EAN ${esc(l.e)}" title="Copiar EAN">${ICO}</button></div>`}
+function fila(l){const k=otros(l).length;return `<div class="fw"><button class="fila" data-e="${esc(l.e)}"><span class="n${l.n||l.c?'':' sin'}">${esc(l.n||l.c||'Sin nombre')}</span><span class="s ean">${esc([...(falta(l)?[l.n?l.e:'','falta el código del proveedor']:[l.n?l.c:'',l.e]),k?`+${k} código${k>1?'s':''}`:''].filter(Boolean).join(' · '))}</span><span class="q big${hayQ(l.q)?'':' no'}">${hayQ(l.q)?verQ(l.q):'No hay'}<small>${esc(hace(l.t))}</small></span></button><button class="cp" data-cp="${esc(l.e)}" aria-label="Copiar EAN ${esc(l.e)}" title="Copiar EAN">${ICO}</button></div>`}
 const plano=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function filtra(ls,t){const p=plano(t).split(/\s+/).filter(Boolean);return p.length?ls.filter(l=>{const x=plano(l.n+' '+l.c+' '+l.e+' '+l.o);return p.every(w=>x.includes(w))}):ls}
 function pintar(){
-  calcular();estado();const ls=[...V.values()],sin=ls.filter(l=>!l.c).length;$('nSin').hidden=!sin;$('nSin').textContent=sin;
+  calcular();estado();const ls=[...V.values()],sin=ls.filter(l=>!l.c||falta(l)).length;$('nSin').hidden=!sin;$('nSin').textContent=sin;
   if(!L.id)return;
   if(vista==='mirar'){const q=$('q').value.trim(),f=filtra(ls,q).sort((a,b)=>(a.n||a.c?0:1)-(b.n||b.c?0:1)||(a.n||a.c||a.e).localeCompare(b.n||b.c||b.e,'es',{numeric:true}));
     $('cuantos').textContent=q?`${nf(f.length)} de ${nf(ls.length)} productos`:ls.length?`${nf(ls.length)} productos en el almacén`:'';
@@ -192,13 +198,14 @@ function pintar(){
   if(vista==='codigos'){pintaCods();$('aHoja').hidden=!L.hoja;if(L.hoja)$('aHoja').href=L.hoja}
 }
 function filaCod(l){const g=/^\d{8,14}$/.test(l.e),d=document.createElement('div');d.className='cod';d.dataset.k=clave(l.e);d.dataset.e=l.e;
-  d.innerHTML=`<div><span class="ean">${esc(l.e)}</span><span class="enl"><button data-cp="${esc(l.e)}">Copiar EAN</button>${g?`<a href="https://www.google.com/search?q=${encodeURIComponent(l.e)}" target="_blank" rel="noopener">Buscar qué es</a>`:''}<button data-mas="${esc(l.e)}">Más códigos</button><button data-mad="${esc(l.e)}">Cambiar principal</button></span></div><input class="ic" value="${esc(l.c)}" placeholder="Tu código" aria-label="Tu código para ${esc(l.e)}" autocomplete="off" autocapitalize="characters" enterkeyhint="next"><input class="in" value="${esc(l.n)}" placeholder="Nombre" aria-label="Nombre para ${esc(l.e)}" autocomplete="off">`;return d}
+  d.innerHTML=`<div><span class="ean">${esc(l.e)}</span><span class="enl"><button data-cp="${esc(l.e)}">Copiar EAN</button>${g?`<a href="https://www.google.com/search?q=${encodeURIComponent(l.e)}" target="_blank" rel="noopener">Buscar qué es</a>`:''}<button data-mas="${esc(l.e)}">Más códigos</button>${falta(l)?'':`<button data-mad="${esc(l.e)}">Cambiar principal</button>`}</span></div><input ${falta(l)?`class="ip" placeholder="Proveedor" aria-label="Código del proveedor de ${esc(l.e)}"`:`class="ic" value="${esc(l.c)}" placeholder="Tu código" aria-label="Tu código para ${esc(l.e)}"`} autocomplete="off" autocapitalize="characters" enterkeyhint="next"><input class="in" value="${esc(l.n)}" placeholder="Nombre" aria-label="Nombre para ${esc(l.e)}" autocomplete="off">`;return d}
 function pintaCods(nuevo){const box=$('cods');if(nuevo||box.querySelector('.vacio'))box.textContent='';for(const d of [...box.children])if(d.dataset.k&&!V.has(d.dataset.k))d.remove();
-  const ya=new Set([...box.children].map(d=>d.dataset.k)),t=[...V.values()].sort((a,b)=>b.t-a.t),l=filtro==='sin'?t.filter(x=>!x.c):filtra(t,$('qc').value);
+  const ya=new Set([...box.children].map(d=>d.dataset.k)),t=[...V.values()].sort((a,b)=>b.t-a.t),l=filtro==='sin'?t.filter(x=>!x.c||falta(x)):filtra(t,$('qc').value);
   /* las filas ya puestas no se mueven mientras se escribe */
   for(const x of l.slice(0,200))if(!ya.has(clave(x.e)))box.append(filaCod(x));
   if(!box.children.length)box.innerHTML=`<p class="vacio">${filtro==='sin'?(V.size?'Todos los productos tienen código.':'Cuando escanees productos nuevos, aparecerán aquí.'):'Nada que mostrar.'}</p>`}
-$('cods').addEventListener('change',e=>{const d=e.target.closest('.cod');if(!d)return;const c=d.querySelector('.ic').value.trim(),n=d.querySelector('.in').value.trim(),l=V.get(d.dataset.k);
+$('cods').addEventListener('change',e=>{const d=e.target.closest('.cod');if(!d)return;const ip=d.querySelector('.ip'),l=V.get(d.dataset.k),c=ip?d.dataset.e:d.querySelector('.ic').value.trim(),n=d.querySelector('.in').value.trim();
+  if(ip&&e.target===ip){if(ip.value.trim())cambiarMadre(d.dataset.e,ip.value);return}
   if(!l||l.c!==c||l.n!==n){mover({e:d.dataset.e,c,n});d.classList.add('ok')}});
 $('cods').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const a=[...$('cods').querySelectorAll('.'+e.target.className)],n=a[a.indexOf(e.target)+1];if(n)n.focus();else e.target.blur()});
 function filtrar(f){filtro=f;$('fSin').setAttribute('aria-pressed',f==='sin');$('fTodos').setAttribute('aria-pressed',f!=='sin');$('qc').hidden=f==='sin';pintaCods(true)}
@@ -219,7 +226,7 @@ function leido(r){if(asociar&&madre){const e=asociar;finAsociar();cambiarMadre(e
 /* escanear un código para añadirlo a un producto */
 function finAsociar(){asociar=null;$('asocia').hidden=true;if(vista!=='contar'){pararCam();$('visorBox').hidden=true}}
 let madre=false;
-function empezarAsociar(m){madre=m===true;const l=V.get(clave(H.e));cerrarHoja();if(vista==='mirar'){mirando=false}asociar=l.e;$('asTxt').textContent=(madre?'Escanea el código principal de «':'Escanea el otro código de «')+nombre(l)+'»';$('asocia').hidden=false;$('visorBox').hidden=false;scrollTo(0,0);if(!cam)abrirCam()}
+function empezarAsociar(m){madre=m===true;const l=V.get(clave(H.e));cerrarHoja();if(vista==='mirar'){mirando=false}asociar=l.e;$('asTxt').textContent=(madre&&falta(l)?'Escanea el código del proveedor de «':madre?'Escanea el código principal de «':'Escanea el otro código de «')+nombre(l)+'»';$('asocia').hidden=false;$('visorBox').hidden=false;scrollTo(0,0);if(!cam)abrirCam()}
 $('asNo').onclick=finAsociar;
 
 let tT;function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('toast').hidden=true,2600)}
@@ -231,23 +238,25 @@ let H=null;
 $('pad').innerHTML=['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(x=>`<button data-n="${x}"${x==='⌫'?' aria-label="Borrar cifra"':''}>${x}</button>`).join('');
 function abrir(cod){
   let e=limpiar(cod);if(e.length<2){aviso('Ese código es demasiado corto.',true);return}
-  const p=porCodigo(e);if(p)e=p.e;
+  const p=porCodigo(e);if(p)e=p.e;else if(propio(e))e=e.toUpperCase();$('pProv').value='';
   const h=H={e,txt:'',m:0,sug:null};$('hoja').hidden=false;$('hoja').scrollTop=0;$('poner').hidden=true;$('otros').hidden=true;document.activeElement&&document.activeElement.blur();pintaHoja();
   if(!V.has(clave(e))&&navigator.onLine!==false)pedir({a:'busca',e}).then(j=>{if(H===h&&j.r){h.sug=j.r;pintaHoja()}}).catch(()=>{});
 }
 const cifra=()=>/\d/.test(H.txt)?red3(parseFloat(H.txt.replace(',','.'))):null;
 function pintaHoja(){const l=V.get(clave(H.e)),i=l||{c:'',n:'',...(H.sug||{})},q=cifra();
   $('pTit').textContent=i.n||i.c||(l?'Sin nombre':'Producto nuevo');$('pSub').textContent=[i.n?i.c:'',H.e].filter(Boolean).join(' · ');
+  const fp=l?falta(l):propio(H.e);if(fp){const t=i.n||titulo(H.e);$('pTit').textContent=t||H.e;$('pSub').textContent=(t?H.e+' · ':'')+'Es tu código'+(l?'. Falta el del proveedor':'')}
+  $('prov').hidden=!fp||!$('poner').hidden||!$('otros').hidden;$('provCam').hidden=!l;
   $('pYa').hidden=!l;if(l)$('pYa').textContent=`${sinC(l.q)?verQ(l.q):'Ahora hay '+nf(l.q)}${l.t?' · apuntado '+hace(l.t):''}${l.p?' · '+l.p:''}`;
   $('ponBtn').textContent=i.c||i.n?'Cambiar códigos o nombre':'Ponerle código o nombre';$('ponBtn').hidden=!$('poner').hidden;$('masBtn').textContent=l?(otros(l).length?`Más códigos (${otros(l).length})`:'Más códigos'):'Ya lo tengo con otro código';$('masBtn').hidden=!$('otros').hidden||(!l&&!V.size);$('cancel').textContent=$('otros').hidden?'Cancelar':'Cerrar';
   $('modo').hidden=!l||sinC(l.q);for(const b of $('sc').querySelectorAll('button'))b.setAttribute('aria-pressed',!!l&&l.q===b.dataset.h);for(const b of $('modo').children)b.setAttribute('aria-pressed',+b.dataset.m===H.m);
   $('canLbl').textContent=!H.m?'Cantidad que hay':q==null?(H.m>0?'¿Cuántos añades?':'¿Cuántos sacas?'):`Quedarán ${nf(Math.max(0,red3(l.q+H.m*q)))}`;
-  $('num').textContent=H.txt;$('sig').textContent=vista==='contar'?'Siguiente':'Guardar';$('sig').disabled=q==null&&$('poner').hidden;$('quitar').hidden=!l||vista==='contar'}
+  $('num').textContent=H.txt;$('sig').textContent=vista==='contar'?'Siguiente':'Guardar';$('sig').disabled=q==null&&$('poner').hidden&&!(l&&!$('prov').hidden&&$('pProv').value.trim());$('quitar').hidden=!l||vista==='contar'}
 $('modo').onclick=e=>{const b=e.target.closest('button');if(b){H.m=+b.dataset.m;pintaHoja()}};
 function tecla(x){if(!H)return;if(x==='⌫')H.txt=H.txt.slice(0,-1);else if(x===','){if(!H.txt.includes(','))H.txt=(H.txt||'0')+','}else if(H.txt.replace(',','').length<6)H.txt=(H.txt==='0'?'':H.txt)+x;pintaHoja()}
 $('sc').onclick=e=>{const b=e.target.closest('button');if(b)siguiente(b.dataset.h)};
 $('pad').onclick=e=>{const b=e.target.closest('button');if(b)tecla(b.dataset.n)};
-$('ponBtn').onclick=()=>{const i=V.get(clave(H.e))||H.sug||{c:'',n:''};$('pCod').value=i.c;$('pNom').value=i.n;$('pMad').value=H.e;$('mad').hidden=!V.has(clave(H.e));$('poner').hidden=false;pintaHoja();$('pCod').focus()};
+$('ponBtn').onclick=()=>{const i=V.get(clave(H.e))||H.sug||{c:'',n:''};const l=V.get(clave(H.e)),fp=l?falta(l):propio(H.e);$('pCod').value=i.c||(fp?H.e:'');$('pNom').value=i.n||(fp?titulo(H.e):'');$('pMad').value=fp?$('pProv').value:H.e;$('mad').hidden=!l&&!fp;$('madCam').hidden=!l;$('poner').hidden=false;pintaHoja();$('pCod').focus()};
 /* más códigos: si el producto existe, se le añaden; si es nuevo, se elige a cuál pertenece */
 function verOtros(){if(!H)return;$('otros').hidden=false;$('oIn').value='';pintaOtros();pintaHoja()}
 function pintaOtros(){const l=V.get(clave(H.e));$('oIn').placeholder=l?'Otro EAN o código':'Busca el producto';$('oIn').setAttribute('aria-label',$('oIn').placeholder);$('oAdd').hidden=$('oCam').hidden=!l;
@@ -255,7 +264,8 @@ function pintaOtros(){const l=V.get(clave(H.e));$('oIn').placeholder=l?'Otro EAN
   else{const f=filtra([...V.values()],$('oIn').value).sort((a,b)=>b.t-a.t).slice(0,5);$('oLis').innerHTML=f.map(x=>`<button class="res" data-a="${esc(x.e)}">${esc([nombre(x),x.n?x.c:'',nombre(x)===x.e?'':x.e].filter(Boolean).join(' · '))}</button>`).join('')||'<span>Ninguno coincide.</span>'}}
 $('masBtn').onclick=verOtros;$('pCopiar').onclick=()=>copiar(H.e);
 $('oIn').oninput=()=>{if(!V.has(clave(H.e)))pintaOtros()};
-$('oAdd').onclick=async()=>{const h=H,v=$('oIn').value;if(v.trim()&&await anadirCodigo(h.e,v)&&H===h){$('oIn').value='';pintaOtros();pintaHoja()}};
+$('oAdd').onclick=async()=>{const h=H,v=$('oIn').value;if(v.trim()&&await anadirCodigo(h.e,v)&&H===h){if(!V.has(clave(h.e))){abrir(h.e);return}$('oIn').value='';pintaOtros();pintaHoja()}};
+$('pProv').oninput=()=>pintaHoja();$('provCam').onclick=()=>empezarAsociar(true);
 $('oIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();if(V.has(clave(H.e)))$('oAdd').click()}};
 $('oCam').onclick=()=>empezarAsociar();$('madCam').onclick=()=>empezarAsociar(true);
 $('oLis').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const h=H;
@@ -265,8 +275,10 @@ function cerrarHoja(){H=null;$('hoja').hidden=true;visto=Date.now();pintar()}
 function siguiente(h){if(!H||(!h&&$('sig').disabled))return;const q=h||cifra(),l=V.get(clave(H.e)),x={e:H.e};
   if(q!=null){x.q=q;if(H.m&&l&&!h)x.s=H.m}
   if(!$('poner').hidden){x.c=$('pCod').value.trim();x.n=$('pNom').value.trim()}else if(!l&&H.sug){x.c=H.sug.c;x.n=H.sug.n}
+  if(propio(H.e)&&!x.c&&!(l&&l.c)&&$('poner').hidden)x.c=H.e;
+  if(!(l&&l.n)&&!x.n&&$('poner').hidden&&(l?falta(l):propio(H.e))&&titulo(H.e))x.n=titulo(H.e);
   if(q==null&&!l)x.q=0;
-  const mad=l&&!$('poner').hidden?$('pMad').value.trim():'';
+  const mad=!$('poner').hidden?($('mad').hidden?'':$('pMad').value.trim()):!$('prov').hidden?$('pProv').value.trim():'';
   ant={e:H.e,l};mover(x);const f=V.get(clave(H.e));cerrarHoja();toast(`${f.n||f.c||f.e}: ${verQ(f.q)}`);if(mad)cambiarMadre(f.e,mad)}
 $('sig').onclick=()=>siguiente();$('cancel').onclick=cerrarHoja;
 $('deshacer').onclick=()=>{if(!ant)return;const {e,l}=ant;ant=null;mover(l?{e,q:l.q,c:l.c,n:l.n,o:l.o}:{e,x:1});toast('Deshecho')};
