@@ -82,13 +82,13 @@
 </div>
 </section>
 </main>
-<style>#hoja{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;overflow-y:auto}.prod{background:#120d0d;color:#fff;padding:18px max(4vw,16px)}.prod>*,.tec{max-width:520px;margin-inline:auto;width:100%}.prod .big{font-size:32px;overflow-wrap:anywhere}.prod p{margin:4px auto 0;color:#e9dedd;overflow-wrap:anywhere}.prod .ya{color:#fff;font-weight:600;background:var(--red);border-radius:6px;padding:7px 11px;margin-top:10px}.prod .link{color:#ff9a9a}.poner{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;margin-top:8px}.poner input{color:#fff;background:#2b2221;border-color:#6a5553}.tec{flex:1;display:flex;flex-direction:column;padding:10px 16px 18px;gap:10px}.can{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:3px solid var(--red);min-height:64px}#num{font-size:56px;line-height:1.1}.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1;max-height:360px;min-height:220px}.pad button{border:0;border-radius:8px;background:var(--soft);font:600 28px "Barlow Semi Condensed",Barlow,sans-serif;cursor:pointer;touch-action:manipulation;min-height:48px}.pad button:active{background:var(--line)}.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px}.fin .btn{min-height:62px;font-size:20px}.tec .seg{margin:0}.sc{display:flex;gap:8px;align-items:center}.sc span{flex:1.1;font-size:14px;line-height:1.2;color:var(--mute)}.sc button{flex:1;min-height:54px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-weight:700;font-size:19px;cursor:pointer}.sc button[aria-pressed=true]{background:#120d0d;color:#fff;border-color:#120d0d}.tec .seg .btn{min-height:44px}#toast{position:fixed;left:50%;top:14px;pointer-events:none;transform:translateX(-50%);background:#120d0d;color:#fff;border:1px solid #6a5553;padding:12px 18px;border-radius:8px;font-weight:600;z-index:12;width:max-content;max-width:92vw}#dlg{border:0;border-radius:10px;background:var(--bg);color:var(--ink);padding:22px;max-width:min(420px,92vw)}#dlg::backdrop{background:#000a}</style>
+<style>#hoja{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;overflow-y:auto}.prod{background:#120d0d;color:#fff;padding:18px max(4vw,16px)}.prod>*,.tec{max-width:520px;margin-inline:auto;width:100%}.prod .big{font-size:32px;overflow-wrap:anywhere}.prod p{margin:4px auto 0;color:#e9dedd;overflow-wrap:anywhere}.prod .ya{color:#fff;font-weight:600;background:var(--red);border-radius:6px;padding:7px 11px;margin-top:10px}.prod .link{color:#ff9a9a}.poner{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;margin-top:8px}.mad{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}.mad label{grid-column:1/-1;font-size:14px;color:#e9dedd}.poner input{color:#fff;background:#2b2221;border-color:#6a5553}.tec{flex:1;display:flex;flex-direction:column;padding:10px 16px 18px;gap:10px}.can{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:3px solid var(--red);min-height:64px}#num{font-size:56px;line-height:1.1}.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1;max-height:360px;min-height:220px}.pad button{border:0;border-radius:8px;background:var(--soft);font:600 28px "Barlow Semi Condensed",Barlow,sans-serif;cursor:pointer;touch-action:manipulation;min-height:48px}.pad button:active{background:var(--line)}.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px}.fin .btn{min-height:62px;font-size:20px}.tec .fin{position:sticky;bottom:0;background:var(--bg);padding:6px 0}.tec .seg{margin:0}.sc{display:flex;gap:8px;align-items:center}.sc span{flex:1.1;font-size:14px;line-height:1.2;color:var(--mute)}.sc button{flex:1;min-height:54px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-weight:700;font-size:19px;cursor:pointer}.sc button[aria-pressed=true]{background:#120d0d;color:#fff;border-color:#120d0d}.tec .seg .btn{min-height:44px}#toast{position:fixed;left:50%;top:14px;pointer-events:none;transform:translateX(-50%);background:#120d0d;color:#fff;border:1px solid #6a5553;padding:12px 18px;border-radius:8px;font-weight:600;z-index:12;width:max-content;max-width:92vw}#dlg{border:0;border-radius:10px;background:var(--bg);color:var(--ink);padding:22px;max-width:min(420px,92vw)}#dlg::backdrop{background:#000a}</style>
 <div id="hoja" role="dialog" aria-modal="true" aria-labelledby="pTit" hidden>
 <div class="prod">
 <div class="big" id="pTit"></div><p id="pSub"></p><p class="ya" id="pYa" hidden></p>
 <div class="enl"><button class="link" id="pCopiar">Copiar EAN</button><button class="link" id="ponBtn">Ponerle código ahora</button><button class="link" id="masBtn">Más códigos</button></div>
 <div class="otros" id="otros" hidden><div><input id="oIn" autocomplete="off" autocapitalize="characters"><button class="btn" id="oAdd">Añadir</button><button class="chip" id="oCam">Escanearlo</button></div><div id="oLis"></div></div>
-<div class="poner" id="poner" hidden><input id="pCod" aria-label="Tu código" placeholder="Tu código" autocomplete="off" autocapitalize="characters"><input id="pNom" aria-label="Nombre" placeholder="Nombre (opcional)" autocomplete="off"></div>
+<div class="poner" id="poner" hidden><input id="pCod" aria-label="Tu código" placeholder="Tu código" autocomplete="off" autocapitalize="characters"><input id="pNom" aria-label="Nombre" placeholder="Nombre (opcional)" autocomplete="off"><div class="mad" id="mad"><label for="pMad">Código principal (el EAN del producto)</label><input id="pMad" class="ean" autocomplete="off" autocapitalize="characters"><button class="chip" id="madCam">Escanearlo</button></div></div>
 </div>
 <div class="tec">
 <div class="seg" id="modo" hidden><button class="btn alt" data-m="0">Total</button><button class="btn alt" data-m="1">Añado</button><button class="btn alt" data-m="-1">Saco</button></div>
@@ -131,6 +131,7 @@ function limpiar(s){let c=String(s??'').trim().replace(/\s+/g,'');if(/^\d{12}$/.
 const clave=c=>String(c).trim().toUpperCase();
 const cargar=f=>{S=new Map(f.map(r=>[clave(r[0]),{e:r[0],c:r[1],n:r[2],q:r[3],t:r[4],p:r[5],o:r[6]||''}]))};
 function aplicar(m,x){const k=clave(x.e);if(x.x){m.delete(k);return}
+  if(x.k){const v=m.get(k);if(!v)return;m.delete(k);m.set(clave(x.k),{...v,e:x.k,c:x.c===undefined?v.c:x.c,o:x.o===undefined?v.o:x.o});return}
   const a={...(m.get(k)||{e:x.e,c:'',n:'',q:0,t:0,p:'',o:''})};if(x.c!==undefined)a.c=x.c;if(x.n!==undefined)a.n=x.n;if(x.o!==undefined)a.o=x.o;
   if(x.q!==undefined){if(x.s)a.q=Math.max(0,red3(num(a.q)+x.s*x.q));else if(x.t>=a.t)a.q=x.q;if(x.t>=a.t){a.t=x.t;a.p=x.p}}m.set(k,a)}
 function calcular(){V=new Map(S);for(const x of L.pend)aplicar(V,x)}
@@ -148,7 +149,17 @@ async function anadirCodigo(e,cod){
   if(d&&!await preguntar(`${c} ya está apuntado aparte, con «${verQ(d.q)}». ¿Juntarlo con «${nombre(l)}»? Quedará: ${verQ(suma)}.`,'Juntar'))return false;
   const a=V.get(clave(e)),x={e:a.e,o:[...otros(a),c,...(d?otros(d):[])].join(', ')};
   if(d){mover({e:d.e,x:1});if(sc)x.q=suma;else if(d.q){x.q=d.q;x.s=1}if(!a.c&&d.c)x.c=d.c;if(!a.n&&d.n)x.n=d.n}
+  /* un código con letras, si el producto aún no tiene el vuestro, es vuestro código */
+  if(/\D/.test(c)&&!a.c&&!(d&&d.c)){x.c=c;x.o=[...otros(a),...(d?otros(d):[])].join(', ')}
   ant=null;mover(x);toast('Código añadido a «'+nombre(V.get(clave(e)))+'»');return true}
+/* cambia el código principal; el anterior no se pierde: queda como vuestro código o como otro código */
+async function cambiarMadre(e,nuevo){
+  const n=limpiar(nuevo).replace(/[,;|]/g,''),l=V.get(clave(e));if(!l||n.length<2||clave(n)===clave(l.e))return null;
+  const d=porCodigo(n);
+  if(d&&d!==l){if(clave(d.e)!==clave(n)){toast('Ese código ya es de «'+nombre(d)+'»');return null}return await anadirCodigo(d.e,l.e)?d.e:null}
+  const mio=clave(l.c)===clave(l.e)||(!l.c&&/\D/.test(l.e)),o=otros(l).filter(x=>clave(x)!==clave(n));if(!mio)o.push(l.e);
+  const x={e:l.e,k:n,o:o.join(', ')};if(mio)x.c=l.e;ant=null;mover(x);
+  toast(`Código principal: ${n}. ${l.e} queda como ${mio?'vuestro código':'otro código'}`);return n}
 async function copiar(t){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(x){}a.remove()}toast(ok?'Copiado: '+t:'No se ha podido copiar')}
 
 /* ---------- red: una petición detrás de otra ---------- */
@@ -181,8 +192,8 @@ function pintar(){
   if(vista==='codigos'){pintaCods();$('aHoja').hidden=!L.hoja;if(L.hoja)$('aHoja').href=L.hoja}
 }
 function filaCod(l){const g=/^\d{8,14}$/.test(l.e),d=document.createElement('div');d.className='cod';d.dataset.k=clave(l.e);d.dataset.e=l.e;
-  d.innerHTML=`<div><span class="ean">${esc(l.e)}</span><span class="enl"><button data-cp="${esc(l.e)}">Copiar EAN</button>${g?`<a href="https://www.google.com/search?q=${encodeURIComponent(l.e)}" target="_blank" rel="noopener">Buscar qué es</a>`:''}<button data-mas="${esc(l.e)}">Más códigos</button></span></div><input class="ic" value="${esc(l.c)}" placeholder="Tu código" aria-label="Tu código para ${esc(l.e)}" autocomplete="off" autocapitalize="characters" enterkeyhint="next"><input class="in" value="${esc(l.n)}" placeholder="Nombre" aria-label="Nombre para ${esc(l.e)}" autocomplete="off">`;return d}
-function pintaCods(nuevo){const box=$('cods');if(nuevo||box.querySelector('.vacio'))box.textContent='';
+  d.innerHTML=`<div><span class="ean">${esc(l.e)}</span><span class="enl"><button data-cp="${esc(l.e)}">Copiar EAN</button>${g?`<a href="https://www.google.com/search?q=${encodeURIComponent(l.e)}" target="_blank" rel="noopener">Buscar qué es</a>`:''}<button data-mas="${esc(l.e)}">Más códigos</button><button data-mad="${esc(l.e)}">Cambiar principal</button></span></div><input class="ic" value="${esc(l.c)}" placeholder="Tu código" aria-label="Tu código para ${esc(l.e)}" autocomplete="off" autocapitalize="characters" enterkeyhint="next"><input class="in" value="${esc(l.n)}" placeholder="Nombre" aria-label="Nombre para ${esc(l.e)}" autocomplete="off">`;return d}
+function pintaCods(nuevo){const box=$('cods');if(nuevo||box.querySelector('.vacio'))box.textContent='';for(const d of [...box.children])if(d.dataset.k&&!V.has(d.dataset.k))d.remove();
   const ya=new Set([...box.children].map(d=>d.dataset.k)),t=[...V.values()].sort((a,b)=>b.t-a.t),l=filtro==='sin'?t.filter(x=>!x.c):filtra(t,$('qc').value);
   /* las filas ya puestas no se mueven mientras se escribe */
   for(const x of l.slice(0,200))if(!ya.has(clave(x.e)))box.append(filaCod(x));
@@ -201,12 +212,14 @@ document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(
 let camOk=false;
 $('qCam').onclick=()=>{mirando=!cam;$('visorBox').hidden=!mirando;if(mirando){$('q').value='';abrirCam()}else pararCam()};
 /* al mirar, escanear solo busca; al escanear, abre la cantidad */
-function leido(r){if(asociar){const e=asociar;finAsociar();anadirCodigo(e,r).then(()=>{abrir(e);verOtros()});return}
+function leido(r){if(asociar&&madre){const e=asociar;finAsociar();cambiarMadre(e,r).then(n=>abrir(n||e));return}
+  if(asociar){const e=asociar;finAsociar();anadirCodigo(e,r).then(()=>{abrir(e);verOtros()});return}
   if(vista==='mirar'){const l=porCodigo(r);$('q').value=l?l.e:r;mirando=false;pararCam();$('visorBox').hidden=true;maxFilas=100;pintar();if(!l)toast('No está apuntado en el almacén')}else abrir(r)}
 
 /* escanear un código para añadirlo a un producto */
 function finAsociar(){asociar=null;$('asocia').hidden=true;if(vista!=='contar'){pararCam();$('visorBox').hidden=true}}
-function empezarAsociar(){const l=V.get(clave(H.e));cerrarHoja();if(vista==='mirar'){mirando=false}asociar=l.e;$('asTxt').textContent='Escanea el otro código de «'+nombre(l)+'»';$('asocia').hidden=false;$('visorBox').hidden=false;scrollTo(0,0);if(!cam)abrirCam()}
+let madre=false;
+function empezarAsociar(m){madre=m===true;const l=V.get(clave(H.e));cerrarHoja();if(vista==='mirar'){mirando=false}asociar=l.e;$('asTxt').textContent=(madre?'Escanea el EAN bueno de «':'Escanea el otro código de «')+nombre(l)+'»';$('asocia').hidden=false;$('visorBox').hidden=false;scrollTo(0,0);if(!cam)abrirCam()}
 $('asNo').onclick=finAsociar;
 
 let tT;function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('toast').hidden=true,2600)}
@@ -226,7 +239,7 @@ const cifra=()=>/\d/.test(H.txt)?red3(parseFloat(H.txt.replace(',','.'))):null;
 function pintaHoja(){const l=V.get(clave(H.e)),i=l||{c:'',n:'',...(H.sug||{})},q=cifra();
   $('pTit').textContent=i.n||i.c||(l?'Sin nombre':'Producto nuevo');$('pSub').textContent=[i.n?i.c:'',H.e].filter(Boolean).join(' · ');
   $('pYa').hidden=!l;if(l)$('pYa').textContent=`${sinC(l.q)?verQ(l.q):'Ahora hay '+nf(l.q)}${l.t?' · apuntado '+hace(l.t):''}${l.p?' · '+l.p:''}`;
-  $('ponBtn').textContent=i.c||i.n?'Cambiar código o nombre':'Ponerle código o nombre';$('ponBtn').hidden=!$('poner').hidden;$('masBtn').textContent=l?(otros(l).length?`Más códigos (${otros(l).length})`:'Más códigos'):'Ya lo tengo con otro código';$('masBtn').hidden=!$('otros').hidden||(!l&&!V.size);$('cancel').textContent=$('otros').hidden?'Cancelar':'Cerrar';
+  $('ponBtn').textContent=i.c||i.n?'Cambiar códigos o nombre':'Ponerle código o nombre';$('ponBtn').hidden=!$('poner').hidden;$('masBtn').textContent=l?(otros(l).length?`Más códigos (${otros(l).length})`:'Más códigos'):'Ya lo tengo con otro código';$('masBtn').hidden=!$('otros').hidden||(!l&&!V.size);$('cancel').textContent=$('otros').hidden?'Cancelar':'Cerrar';
   $('modo').hidden=!l||sinC(l.q);for(const b of $('sc').querySelectorAll('button'))b.setAttribute('aria-pressed',!!l&&l.q===b.dataset.h);for(const b of $('modo').children)b.setAttribute('aria-pressed',+b.dataset.m===H.m);
   $('canLbl').textContent=!H.m?'Cantidad que hay':q==null?(H.m>0?'¿Cuántos añades?':'¿Cuántos sacas?'):`Quedarán ${nf(Math.max(0,red3(l.q+H.m*q)))}`;
   $('num').textContent=H.txt;$('sig').textContent=vista==='contar'?'Siguiente':'Guardar';$('sig').disabled=q==null&&$('poner').hidden;$('quitar').hidden=!l||vista==='contar'}
@@ -234,7 +247,7 @@ $('modo').onclick=e=>{const b=e.target.closest('button');if(b){H.m=+b.dataset.m;
 function tecla(x){if(!H)return;if(x==='⌫')H.txt=H.txt.slice(0,-1);else if(x===','){if(!H.txt.includes(','))H.txt=(H.txt||'0')+','}else if(H.txt.replace(',','').length<6)H.txt=(H.txt==='0'?'':H.txt)+x;pintaHoja()}
 $('sc').onclick=e=>{const b=e.target.closest('button');if(b)siguiente(b.dataset.h)};
 $('pad').onclick=e=>{const b=e.target.closest('button');if(b)tecla(b.dataset.n)};
-$('ponBtn').onclick=()=>{const i=V.get(clave(H.e))||H.sug||{c:'',n:''};$('pCod').value=i.c;$('pNom').value=i.n;$('poner').hidden=false;pintaHoja();$('pCod').focus()};
+$('ponBtn').onclick=()=>{const i=V.get(clave(H.e))||H.sug||{c:'',n:''};$('pCod').value=i.c;$('pNom').value=i.n;$('pMad').value=H.e;$('mad').hidden=!V.has(clave(H.e));$('poner').hidden=false;pintaHoja();$('pCod').focus()};
 /* más códigos: si el producto existe, se le añaden; si es nuevo, se elige a cuál pertenece */
 function verOtros(){if(!H)return;$('otros').hidden=false;$('oIn').value='';pintaOtros();pintaHoja()}
 function pintaOtros(){const l=V.get(clave(H.e));$('oIn').placeholder=l?'Otro EAN o código':'Busca el producto';$('oIn').setAttribute('aria-label',$('oIn').placeholder);$('oAdd').hidden=$('oCam').hidden=!l;
@@ -244,7 +257,7 @@ $('masBtn').onclick=verOtros;$('pCopiar').onclick=()=>copiar(H.e);
 $('oIn').oninput=()=>{if(!V.has(clave(H.e)))pintaOtros()};
 $('oAdd').onclick=async()=>{const h=H,v=$('oIn').value;if(v.trim()&&await anadirCodigo(h.e,v)&&H===h){$('oIn').value='';pintaOtros();pintaHoja()}};
 $('oIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();if(V.has(clave(H.e)))$('oAdd').click()}};
-$('oCam').onclick=empezarAsociar;
+$('oCam').onclick=()=>empezarAsociar();$('madCam').onclick=()=>empezarAsociar(true);
 $('oLis').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const h=H;
   if(b.dataset.a){if(await anadirCodigo(b.dataset.a,h.e)&&H===h)abrir(b.dataset.a);return}
   if(await preguntar('¿Quitar el código '+b.dataset.q+' de este producto?','Quitar')){mover({e:h.e,o:otros(V.get(clave(h.e))).filter(o=>o!==b.dataset.q).join(', ')});if(H===h){pintaOtros();pintaHoja()}}};
@@ -253,14 +266,15 @@ function siguiente(h){if(!H||(!h&&$('sig').disabled))return;const q=h||cifra(),l
   if(q!=null){x.q=q;if(H.m&&l&&!h)x.s=H.m}
   if(!$('poner').hidden){x.c=$('pCod').value.trim();x.n=$('pNom').value.trim()}else if(!l&&H.sug){x.c=H.sug.c;x.n=H.sug.n}
   if(q==null&&!l)x.q=0;
-  ant={e:H.e,l};mover(x);const f=V.get(clave(H.e));cerrarHoja();toast(`${f.n||f.c||f.e}: ${verQ(f.q)}`)}
+  const mad=l&&!$('poner').hidden?$('pMad').value.trim():'';
+  ant={e:H.e,l};mover(x);const f=V.get(clave(H.e));cerrarHoja();toast(`${f.n||f.c||f.e}: ${verQ(f.q)}`);if(mad)cambiarMadre(f.e,mad)}
 $('sig').onclick=()=>siguiente();$('cancel').onclick=cerrarHoja;
 $('deshacer').onclick=()=>{if(!ant)return;const {e,l}=ant;ant=null;mover(l?{e,q:l.q,c:l.c,n:l.n,o:l.o}:{e,x:1});toast('Deshecho')};
 $('quitar').onclick=async()=>{const h=H;if(await preguntar('¿Quitar este producto de la lista? Si solo se ha acabado, mejor pon 0.','Quitar')){ant=null;mover({e:h.e,x:1});cerrarHoja()}};
 addEventListener('keydown',e=>{if(!H||$('dlg').open)return;if(e.key==='Escape'){cerrarHoja();return}
   if(e.target.closest('input')){if(e.key==='Enter'){e.preventDefault();e.target.blur()}return}
   if(/^\d$/.test(e.key))tecla(e.key);else if(e.key===','||e.key==='.')tecla(',');else if(e.key==='Backspace')tecla('⌫');else if(e.key==='Enter'){e.preventDefault();siguiente()}});
-document.querySelector('main').addEventListener('click',e=>{const c=e.target.closest('[data-cp]');if(c){copiar(c.dataset.cp);return}const g=e.target.closest('[data-mas]');if(g){abrir(g.dataset.mas);verOtros();return}const f=e.target.closest('.fila');if(f)abrir(f.dataset.e)});
+document.querySelector('main').addEventListener('click',e=>{const c=e.target.closest('[data-cp]');if(c){copiar(c.dataset.cp);return}const g=e.target.closest('[data-mas]');if(g){abrir(g.dataset.mas);verOtros();return}const m=e.target.closest('[data-mad]');if(m){abrir(m.dataset.mad);$('ponBtn').click();$('pMad').focus();return}const f=e.target.closest('.fila');if(f)abrir(f.dataset.e)});
 $('fMan').onsubmit=e=>{e.preventDefault();const v=$('manual').value;$('manual').value='';if(v.trim())abrir(v)};
 $('q').oninput=()=>{maxFilas=100;pintar()};$('mas').onclick=()=>{maxFilas+=200;pintar()};
 
