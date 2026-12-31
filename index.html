@@ -88,7 +88,7 @@
 <div class="big" id="pTit"></div><p id="pSub"></p><p class="ya" id="pYa" hidden></p>
 <div class="enl"><button class="link" id="pCopiar">Copiar EAN</button><button class="link" id="ponBtn">Ponerle código ahora</button><button class="link" id="masBtn">Más códigos</button></div>
 <div class="otros" id="otros" hidden><div><input id="oIn" autocomplete="off" autocapitalize="characters"><button class="btn" id="oAdd">Añadir</button><button class="chip" id="oCam">Escanearlo</button></div><div id="oLis"></div></div>
-<div class="poner" id="poner" hidden><input id="pCod" aria-label="Tu código" placeholder="Tu código" autocomplete="off" autocapitalize="characters"><input id="pNom" aria-label="Nombre" placeholder="Nombre (opcional)" autocomplete="off"><div class="mad" id="mad"><label for="pMad">Código principal (el EAN del producto)</label><input id="pMad" class="ean" autocomplete="off" autocapitalize="characters"><button class="chip" id="madCam">Escanearlo</button></div></div>
+<div class="poner" id="poner" hidden><input id="pCod" aria-label="Tu código" placeholder="Tu código" autocomplete="off" autocapitalize="characters"><input id="pNom" aria-label="Nombre" placeholder="Nombre (opcional)" autocomplete="off"><div class="mad" id="mad"><label for="pMad">Código principal (EAN o código de proveedor)</label><input id="pMad" class="ean" autocomplete="off" autocapitalize="characters"><button class="chip" id="madCam">Escanearlo</button></div></div>
 </div>
 <div class="tec">
 <div class="seg" id="modo" hidden><button class="btn alt" data-m="0">Total</button><button class="btn alt" data-m="1">Añado</button><button class="btn alt" data-m="-1">Saco</button></div>
@@ -219,7 +219,7 @@ function leido(r){if(asociar&&madre){const e=asociar;finAsociar();cambiarMadre(e
 /* escanear un código para añadirlo a un producto */
 function finAsociar(){asociar=null;$('asocia').hidden=true;if(vista!=='contar'){pararCam();$('visorBox').hidden=true}}
 let madre=false;
-function empezarAsociar(m){madre=m===true;const l=V.get(clave(H.e));cerrarHoja();if(vista==='mirar'){mirando=false}asociar=l.e;$('asTxt').textContent=(madre?'Escanea el EAN bueno de «':'Escanea el otro código de «')+nombre(l)+'»';$('asocia').hidden=false;$('visorBox').hidden=false;scrollTo(0,0);if(!cam)abrirCam()}
+function empezarAsociar(m){madre=m===true;const l=V.get(clave(H.e));cerrarHoja();if(vista==='mirar'){mirando=false}asociar=l.e;$('asTxt').textContent=(madre?'Escanea el código principal de «':'Escanea el otro código de «')+nombre(l)+'»';$('asocia').hidden=false;$('visorBox').hidden=false;scrollTo(0,0);if(!cam)abrirCam()}
 $('asNo').onclick=finAsociar;
 
 let tT;function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('toast').hidden=true,2600)}
